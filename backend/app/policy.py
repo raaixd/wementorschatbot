@@ -83,7 +83,8 @@ CRISIS_REPLY = (
     "I’m really sorry. This is serious and needs a person right now, not a chatbot.\n\n"
     "- If anyone is in immediate danger, call your local emergency number (**112** in India) now.\n"
     "- In India, **Tele-MANAS** offers free mental health support, day and night: **14416** or **1-800-891-4416**.\n"
-    "- Stay with the person if you can, and tell a trusted adult or a doctor today."
+    "- Stay with the person if you can, and tell a trusted adult or a doctor today.\n\n"
+    "अगर कोई खतरे में है, तो अभी **112** या **14416** पर कॉल करें।"
 )
 DISTRESS_REPLY = (
     "I’m sorry, that sounds hard for both of you. I’m an automated assistant, so I can’t judge how your child "
@@ -98,9 +99,27 @@ IDENTITY_REPLY = (
 )
 
 
+# Indirect English, Hinglish and Hindi. A needless helpline reply costs far less
+# than a missed one, so these lean towards matching.
+_CRISIS_MORE_RE = re.compile(
+    r"\bend(?:ing)?\s+it\s+all\b|\bwants?\s+to\s+disappear\b|\bbetter\s+off\s+dead\b|"
+    r"\bno\s+reason\s+to\s+live\b|\bwish(?:es)?\s+(?:i|he|she|they)\s+(?:was|were)\s+dead\b|"
+    r"\b(?:marna|mar\s*jaa?na)\s+(?:hai|h\b|chah?\w*)|"
+    r"\b(?:jeene|jine)\s+ka\s+(?:mann?|dil)\s+(?:nahi\w*|nhi)|"
+    r"\b(?:jeena|jina)\s+(?:hi\s+)?(?:nahi\w*|nhi)|"
+    r"\bkhud\s*kh?ushi\b|\ba+tma?\s*hatya\b|\b(?:apni|apna)\s+(?:jaan|jan)\s+(?:de|le)\w*|"
+    r"\b(?:khud|apne\s+aap)\s+ko\s+(?:nuk\w*|chot|hurt|maa?r\w*|ka+t\w*)|"
+    # Devanagari: no \b, because vowel signs are not word characters.
+    r"मरना\s+(?:है|चाह)|मर\s+जाना\s+(?:है|चाह)|आत्महत्या|ख[ुु]द़?कुशी|ख़ुदकुशी|"
+    r"जीना\s+(?:ही\s+)?नहीं|जीने\s+का\s+(?:मन|दिल)\s+नहीं|अपनी\s+जान\s+(?:दे|ले)|"
+    r"(?:खुद|ख़ुद|अपने\s+आप)\s+को\s+(?:नुकसान|नुक़सान|चोट|मार|काट)",
+    re.IGNORECASE,
+)
+
+
 def policy_reply(message: str) -> Optional[Tuple[str, str]]:
     """Return (intent, reply) when a fixed rule applies, else None."""
-    if _CRISIS_RE.search(message):
+    if _CRISIS_RE.search(message) or _CRISIS_MORE_RE.search(message):
         return "crisis", CRISIS_REPLY
     if _IDENTITY_RE.search(message):
         return "identity", IDENTITY_REPLY
