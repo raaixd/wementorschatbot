@@ -23,7 +23,7 @@ from typing import List, Optional
 from . import config, database, leads, llm, personality
 from .knowledge import KBEntry
 from .policy import policy_reply, without_declined_clause
-from .presentation import grade_fallback, hide_internal_terms, stated_grade, use_current_program_name
+from .presentation import grade_fallback, hide_internal_terms, need_fallback, stated_grade, use_current_program_name
 from .scope import mentor_request_in_scope, needs_caveat, qualify_affirmation, qualify_listing
 
 logger = logging.getLogger(__name__)
@@ -3371,7 +3371,7 @@ class ConversationEngine:
             if fees:
                 return fees.answer
         grade = stated_grade(message)
-        return grade_fallback(grade) if grade is not None else None
+        return grade_fallback(grade) if grade is not None else need_fallback(message)
 
     def _unanswered(self, message: str) -> str:
         return self._known_part_reply(message) or llm.NOT_CONFIRMED_REPLY

@@ -13,7 +13,7 @@ if str(BACKEND_ROOT) not in sys.path:
 from app import database
 from app.conversation import ConversationEngine
 from app.knowledge import load_entries
-from app.presentation import hide_internal_terms, stated_grade
+from app.presentation import hide_internal_terms, need_fallback, stated_grade
 
 
 @pytest.fixture(scope="module")
@@ -103,3 +103,24 @@ def test_lists_do_not_pose_as_a_yes(engine, question):
 )
 def test_ordinary_listing_questions_get_no_caveat(engine, question):
     assert "can’t confirm every detail" not in _ask(engine, question)
+
+
+@pytest.mark.parametrize(
+    "message,expected",
+    [
+        ("maths mein achhe marks chahiye", "Which class is the learner in?"),
+        ("my child is weak in science", "Which class is the learner in?"),
+        ("mujhe english bolna seekhna hai", "Communicative English"),
+        ("i want to improve my spoken english", "Communicative English"),
+    ],
+)
+def test_stated_needs_get_a_next_step(message, expected):
+    assert expected in need_fallback(message)
+
+
+@pytest.mark.parametrize(
+    "message",
+    ["i need help with swimming", "my son is weak in french", "what are the marks", "do you teach science", "help"],
+)
+def test_need_reply_is_limited_to_what_we_cover(message):
+    assert need_fallback(message) is None

@@ -1957,6 +1957,119 @@
         "How can I contact WeMentors?"
       ],
       "confidence": "verified"
+    },
+    {
+      "id": "founders",
+      "category": "mentorship",
+      "question": "Who founded WeMentors?",
+      "phrasings": [
+        "who is the founder",
+        "who are the founders",
+        "who runs wementors",
+        "who started wementors",
+        "who is the director"
+      ],
+      "keywords": [
+        "founder",
+        "founders",
+        "director",
+        "co-founder"
+      ],
+      "answer": "WeMentors Academy's co-founders and directors are:\n\n- **Dr. Saba Nasreen Khan** (English Communication): Ph.D. in English Literature, TEFL Certified, IELTS Band 8.0\n- **Mrs. Sidra Nafees** (Academics): M.Sc. Biotechnology (Gold Medalist), B.Ed.",
+      "follow_ups": [
+        "What is WeMentors?"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "id": "demo-time-slots",
+      "category": "admissions",
+      "question": "Which time slots can I choose for a demo class?",
+      "phrasings": [
+        "demo time slots",
+        "what time is the demo",
+        "demo class timings",
+        "when can i take the demo",
+        "can the demo be in the evening"
+      ],
+      "keywords": [
+        "demo slot",
+        "demo time",
+        "demo timing"
+      ],
+      "answer": "The demo booking form lets you ask for a preferred date and one of these time slots: 9:00 AM – 11:00 AM, 11:00 AM – 1:00 PM, 3:00 PM – 5:00 PM, 5:00 PM – 7:00 PM, or 7:00 PM – 9:00 PM. These are preferences for the demo, not confirmed bookings or regular class timings; the team will confirm with you.",
+      "follow_ups": [
+        "How can I book a free demo?"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "id": "study-material",
+      "category": "teaching_approach",
+      "question": "Do you provide study material?",
+      "phrasings": [
+        "do you provide notes",
+        "is study material included",
+        "do you give books",
+        "do you provide mock tests",
+        "what learning material do you use"
+      ],
+      "keywords": [
+        "study material",
+        "notes",
+        "mock tests",
+        "material"
+      ],
+      "answer": "WeMentors provides study material and mock tests aligned to each board's syllabus and pace. Live sessions use a digital whiteboard with real-time annotation and screen sharing.",
+      "follow_ups": [
+        "Which curricula do you support?"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "id": "mentor-selection",
+      "category": "mentorship",
+      "question": "How are mentors chosen?",
+      "phrasings": [
+        "how do you select mentors",
+        "are the mentors experienced",
+        "are teachers trained",
+        "how good are your mentors"
+      ],
+      "keywords": [
+        "mentor selection",
+        "handpicked",
+        "experienced mentors",
+        "trained"
+      ],
+      "answer": "WeMentors describes its mentors as handpicked, verified and experienced, and says every mentor is trained to adapt pace and explanation style to the individual student.",
+      "follow_ups": [
+        "What are the mentors' qualifications?"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "id": "our-story",
+      "category": "general",
+      "question": "How did WeMentors start?",
+      "phrasings": [
+        "tell me your story",
+        "how old is wementors",
+        "since when is wementors running",
+        "why was wementors started",
+        "what is your mission"
+      ],
+      "keywords": [
+        "story",
+        "mission",
+        "started",
+        "new academy"
+      ],
+      "answer": "WeMentors Academy is a new mentoring practice, started from a shared belief that every student learns differently and deserves to be taught that way, because crowded classrooms and one-size-fits-all coaching leave too many students behind. Its mission is to give every student, wherever they live, access to a mentor who knows them by name.",
+      "follow_ups": [
+        "What programs does WeMentors offer?"
+      ],
+      "confidence": "verified"
     }
   ]
 }

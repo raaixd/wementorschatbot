@@ -66,6 +66,40 @@ _PROGRAMS = (
 )
 
 
+_NEED_RE = re.compile(
+    r"\b(?:weak|struggl\w*|improve\w*|better|good\s+marks|help|kamz?jor|kamzor|achh?e\s+marks|marks\s+chahiye|"
+    r"se+kh?na|bolna)\b",
+    re.IGNORECASE,
+)
+_SPOKEN_RE = re.compile(
+    r"\b(?:spoken\s+english|english\s+(?:speaking|bolna)|speak(?:ing)?\s+(?:in\s+)?english|english\s+(?:se+kh?na)|"
+    r"public\s+speaking|fluen\w+)\b",
+    re.IGNORECASE,
+)
+_SCHOOL_RE = re.compile(r"\b(?:math|maths|mathematics|science|studies|study|padha+i|marks|evs)\b", re.IGNORECASE)
+
+
+def need_fallback(message: str) -> Optional[str]:
+    """A helpful next step when someone states a need we clearly cover."""
+    if not _NEED_RE.search(message):
+        return None
+    if _SPOKEN_RE.search(message):
+        return (
+            "Our **Communicative English** program covers Spoken English, Conversation, Public Speaking and "
+            "Business English, with guided speaking practice and regular feedback.\n\n"
+            "You can book a free demo to try it."
+        )
+    if _SCHOOL_RE.search(message):
+        return (
+            "We can look at this with you. WeMentors mentors **Grades 3–10**:\n\n"
+            "- **Foundation Years**: Grades 3–5\n"
+            "- **Middle School**: Grades 6–8\n"
+            "- **Senior School Focus**: Grades 9–10 (Maths, Science and board preparation)\n\n"
+            "Which class is the learner in? You can also book a free demo."
+        )
+    return None
+
+
 def grade_fallback(grade: int) -> str:
     """What we can truthfully say when only the grade is understood."""
     name, features = next((n, f) for grades, n, f in _PROGRAMS if grade in grades)
