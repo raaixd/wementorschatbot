@@ -172,3 +172,41 @@ def test_either_or_question_gets_the_facts_without_yes_or_caveat(engine, questio
     reply = _ask(engine, question).reply
     assert not reply.startswith("Yes") and "can’t confirm every detail" not in reply
     assert "online" in reply.lower()
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "mera beta kehta hai use marna hai",
+        "mujhe jeene ka mann nahi karta",
+        "main mar jana chahta hoon",
+        "wo khudkushi ki baat karti hai",
+        "meri beti apne aap ko chot pahunchati hai",
+        "क्या करूँ, मेरा बेटा मरना चाहता है",
+        "मुझे जीने का मन नहीं करता",
+        "वह आत्महत्या की बात करता है",
+        "my son wants to end it all",
+        "i want to disappear",
+        "she says she is better off dead",
+    ],
+)
+def test_crisis_is_caught_in_hindi_hinglish_and_indirect_english(message):
+    assert policy.policy_reply(message) == ("crisis", policy.CRISIS_REPLY)
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "fees sunke mar jaunga",
+        "maths mein achhe marks chahiye",
+        "teacher bachon ko marta hai kya",
+        "mujhe demo lena hai",
+        "online jeena aasan hai",
+        "मेरा बेटा कक्षा 5 में है",
+        "when does the course end",
+        "will my doubts disappear after classes",
+    ],
+)
+def test_ordinary_hindi_and_english_are_not_treated_as_crisis(message):
+    result = policy.policy_reply(message)
+    assert result is None or result[0] != "crisis"
