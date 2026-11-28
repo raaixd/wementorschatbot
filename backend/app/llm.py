@@ -150,7 +150,12 @@ _ABSTAIN_RULES = (
     "Related or nearby facts do not count. If it does not, reply with exactly NOT_CONFIRMED and nothing else. "
     "Never infer or assume anything about people, policies, features or availability. "
     "Never say something is not offered or does not happen unless the CONTEXT says so. "
-    "If the CONTEXT answers only part of the question, answer that part and say which part is not confirmed.\n\n"
+    "If the CONTEXT answers only part of the question, answer that part and say which part is not confirmed.\n"
+    "EXCEPTION: if the visitor describes a need or goal instead of asking for a fact (wants better marks, "
+    "a child is weak or struggling in a subject, wants to speak English), and the CONTEXT has a program for it, "
+    "do not reply NOT_CONFIRMED. Suggest that program using only its listed features, ask for the grade if it "
+    "is needed and unknown, promise no results, and mention the free demo. This exception never applies to a "
+    "subject or service that the CONTEXT does not list.\n\n"
 )
 
 

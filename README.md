@@ -12,7 +12,7 @@ The chat assistant on the [WeMentors](https://wementors.vercel.app) website. It 
 
 ## Features
 
-- **Grounded answers** from a 54-entry knowledge base, with a fixed "not confirmed" reply when the model cannot find the fact
+- **Grounded answers** from a 59-entry knowledge base, with a fixed "not confirmed" reply when the model cannot find the fact
 - **Fixed safety replies**, written in code, for possible self-harm, a distressed child, additional needs, child safety, data privacy, mentor personal details, outcome guarantees and "are you a real person?"
 - **Output filters** that block false booking claims, prices, unknown phone numbers or emails, and promised results
 - **Works without a model:** if the model fails or no key is set, stored answers are used
@@ -88,7 +88,7 @@ Settings are read from `backend/.env`. See [`.env.example`](backend/.env.example
 ## Development
 
 ```bash
-SKIP_DOTENV=1 pytest              # 375 tests; SKIP_DOTENV stops them calling a real model
+SKIP_DOTENV=1 pytest              # automated tests; SKIP_DOTENV stops them calling a real model
 ruff format . && ruff check .     # formatting and lint, also run in CI
 ```
 

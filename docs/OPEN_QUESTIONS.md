@@ -23,9 +23,9 @@ Facts only the WeMentors team can supply. Until they are answered, the bot says 
 
 | # | Question |
 |---|---|
-| 8 | What are the class timings? Are weekends or evenings available? |
-| 9 | How much notice does a demo need, and which slots are offered? |
-| 10 | Are classes recorded? Is homework given? Are certificates awarded? |
+| 8 | What are the regular class timings? Are weekends or evenings available? |
+| 9 | How much notice does a demo need? |
+| 10 | Are classes recorded? Is homework given? Are certificates awarded? Since when has the academy run? |
 | 11 | How long is each course, and how can parents pay? |
 | 12 | Can a parent attend the demo? Is any software needed? |
 

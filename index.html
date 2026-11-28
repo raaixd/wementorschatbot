@@ -414,6 +414,9 @@
 .chatbot-assistant a.chatbot-action{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:8px 13px;border:1px solid #d3c4ec;border-radius:999px;background:var(--chat-tint);color:var(--chat-purple);font-size:.78rem;font-weight:600;text-decoration:none;transition:background .18s,color .18s}
 .chatbot-assistant a.chatbot-action:hover{background:var(--chat-purple);color:#fff}
 .chatbot-action svg{width:14px;height:14px}
+.chatbot-assistant button.chatbot-action-demo{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:8px 14px;border:1px solid var(--chat-purple);border-radius:999px;background:var(--chat-purple);color:#fff;font:600 .78rem var(--font-body);cursor:pointer;transition:background .18s}
+.chatbot-assistant button.chatbot-action-demo:hover{background:var(--chat-purple-deep)}
+.chatbot-assistant button.chatbot-action-demo:focus-visible{outline:2px solid var(--chat-purple);outline-offset:2px}
 .chatbot-toast{position:absolute;left:50%;bottom:76px;transform:translate(-50%,8px);width:max-content;max-width:calc(100% - 32px);padding:9px 15px;border-radius:12px;background:var(--chat-purple-deep);color:#fff;font-size:.78rem;text-align:center;opacity:0;pointer-events:none;transition:.22s;z-index:3}
 .chatbot-toast.visible{opacity:1;transform:translate(-50%,0)}
 
@@ -478,7 +481,7 @@
   #chatbotInput{font-size:16px} /* smaller text makes iPhones zoom in */
   .chatbot-suggestion{min-height:40px}
   .chatbot-message{font-size:.94rem}
-  .chatbot-assistant a.chatbot-action{min-height:44px}
+  .chatbot-assistant a.chatbot-action,.chatbot-assistant button.chatbot-action-demo{min-height:44px}
   .chatbot-teaser{right:16px;bottom:86px;max-width:min(250px,calc(100vw - 32px));border-radius:16px 16px 4px 16px}
 }
 
@@ -1583,6 +1586,29 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
     navigator.clipboard.writeText(value).then(() => showToast(`${label} copied: ${value}`), fallback);
   }
 
+  const DEMO_MENTION_RE = /\bbook[^.\n]{0,40}\bdemo\b|\bfree[^.\n]{0,20}\bdemo\b/i;
+
+  // The header button is hidden on phones and behind the open chat, so replies carry their own.
+  function withoutButtonLocation(text) {
+    return text.replace(/\s*(?:button\s+)?(?:at|in) the top[- ]right(?: corner)?(?: of the (?:website|navbar|page|screen))?/gi, '');
+  }
+
+  function openDemoForm() {
+    setPanelOpen(false);
+    if (typeof openModal === 'function') openModal();
+  }
+
+  function demoButton() {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'chatbot-action chatbot-action-demo';
+    const icon = document.querySelector('.chatbot-card:nth-child(2) svg') || startTemplate.querySelector('.chatbot-card:nth-child(2) svg');
+    if (icon) button.appendChild(icon.cloneNode(true));
+    button.appendChild(document.createTextNode('Book Free Demo'));
+    button.addEventListener('click', openDemoForm);
+    return button;
+  }
+
   function contactActionsFor(text) {
     if (text.includes('14416')) {
       return [
@@ -1602,10 +1628,12 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
   // Built with DOM calls from fixed values only; nothing from the reply becomes markup.
   function addContactActions(element, text) {
     const actions = contactActionsFor(text);
-    if (!actions.length) return;
+    const wantsDemo = !text.includes('14416') && DEMO_MENTION_RE.test(text);
+    if (!actions.length && !wantsDemo) return;
     const row = document.createElement('div');
     row.className = 'chatbot-actions';
     const icons = document.getElementById('chatbotIcons');
+    if (wantsDemo) row.appendChild(demoButton());
     actions.forEach((action) => {
       const link = document.createElement('a');
       link.className = 'chatbot-action';
@@ -1700,7 +1728,7 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
     if (sender === 'user') {
       element.textContent = message;
     } else {
-      element.innerHTML = renderAssistantMarkdown(message);
+      element.innerHTML = renderAssistantMarkdown(withoutButtonLocation(message));
       addContactActions(element, message);
     }
     if (chatbotScrollAnchor && chatbotScrollAnchor.parentNode === chatbotMessages) {
