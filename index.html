@@ -414,6 +414,8 @@
 .chatbot-assistant a.chatbot-action{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:8px 13px;border:1px solid #d3c4ec;border-radius:999px;background:var(--chat-tint);color:var(--chat-purple);font-size:.78rem;font-weight:600;text-decoration:none;transition:background .18s,color .18s}
 .chatbot-assistant a.chatbot-action:hover{background:var(--chat-purple);color:#fff}
 .chatbot-action svg{width:14px;height:14px}
+/* Keep the chat button off the demo form */
+body:has(#modalOverlay.open) #chatbotToggle,body:has(#modalOverlay.open) .chatbot-teaser{display:none}
 .chatbot-assistant button.chatbot-action-demo{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:8px 14px;border:1px solid var(--chat-purple);border-radius:999px;background:var(--chat-purple);color:#fff;font:600 .78rem var(--font-body);cursor:pointer;transition:background .18s}
 .chatbot-assistant button.chatbot-action-demo:hover{background:var(--chat-purple-deep)}
 .chatbot-assistant button.chatbot-action-demo:focus-visible{outline:2px solid var(--chat-purple);outline-offset:2px}
@@ -1590,7 +1592,11 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
 
   // The header button is hidden on phones and behind the open chat, so replies carry their own.
   function withoutButtonLocation(text) {
-    return text.replace(/\s*(?:button\s+)?(?:at|in) the top[- ]right(?: corner)?(?: of the (?:website|navbar|page|screen))?/gi, '');
+    return text
+      .replace(/\s*(?:button\s+)?(?:at|in) the top[- ]right(?: corner)?(?: of the (?:website|navbar|page|screen))?/gi, '')
+      // A line holding only the button's name would repeat the real button below it.
+      .replace(/^[ \t]*(?:\*\*)?Book Free Demo(?:\*\*)?[.!]?[ \t]*$/gim, '')
+      .trim();
   }
 
   function openDemoForm() {
