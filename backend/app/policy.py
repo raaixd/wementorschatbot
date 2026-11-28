@@ -8,6 +8,7 @@ nothing published to back either. They get a fixed reply instead.
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import Optional, Tuple
 
 _CONTACT = "Please ask the team directly: **admin@wementors.co** or **+91 76111 92227** (call or WhatsApp)."
@@ -117,25 +118,94 @@ _CRISIS_MORE_RE = re.compile(
 )
 
 
+# The same rules in Hinglish and Hindi. Messages are NFC-normalised first, so
+# nukta letters are written as base letter + U+093C. Devanagari needs no \b.
+_CHILD = r"(?:\bbac+h+\w*|\bbeta\b|\bbeti\b|\bbete\b)"
+_CHILD_HI = r"(?:बच्च|बेटा|बेटी|बेटे)"
+_GAP = r"[^.?!।]{0,40}"
+
+
+def _hindi(*patterns: str) -> re.Pattern:
+    return re.compile(unicodedata.normalize("NFC", "|".join(patterns)), re.IGNORECASE)
+
+
+_HINDI_RULES = {
+    "additional_needs": _hindi(
+        r"ऑटि(?:ज|ज\u093c)्म|डिस्लेक्स|डिस्लैक्स|एडीएचडी|दिव्यांग|विकलांग|हकला|विशेष\s+(?:बच्च|आवश्यकता|ज(?:ज|\u093c)रूरत)",
+        r"\bhakla\w*|\bdivyang\b|\bviklang\b|\bspecial\s+(?:bac+h+\w*|bache\w*|child\w*|kids?)",
+    ),
+    "child_safety": _hindi(
+        rf"{_CHILD}{_GAP}\b(?:safe|safety|surakshit|suraksha)\b",
+        rf"\b(?:safe|safety|surakshit|suraksha)\b{_GAP}{_CHILD}",
+        rf"{_CHILD_HI}{_GAP}(?:सुरक्षित|सुरक्षा|सेफ)",
+        rf"(?:सुरक्षित|सुरक्षा){_GAP}{_CHILD_HI}",
+        r"बैकग्राउंड\s+(?:चेक|जांच|जाँच)|पुलिस\s+(?:वेरिफिकेशन|सत्यापन|जांच|जाँच)",
+    ),
+    "data_privacy": _hindi(
+        rf"(?:डेटा|डाटा|जानकारी|नंबर){_GAP}(?:सुरक्षित|शेयर|बेच|किसी\s+(?:को|और))",
+        rf"\b(?:number|data|details|info)\b{_GAP}\b(?:kisi\s+(?:ko|aur)|bech\w*)",
+        r"\b(?:will|would|do|are)\s+(?:you|u)\b[^.?!]{0,20}\b(?:share|sell|sharing|selling|give)\b[^.?!]{0,12}"
+        r"\b(?:my|our)\s+(?:phone\s+|mobile\s+)?(?:number|email|contact|details|address)\b",
+    ),
+    "mentor_attribute": _hindi(
+        r"(?:महिला|पुरुष|लेडी|मैडम)\s+(?:टीचर|शिक्षक|शिक्षिका|अध्यापक|अध्यापिका|मेंटर)",
+        r"\b(?:mahila|purush|female|male|lady|gents?)\s+(?:teacher|shikshak|shikshika|mentor|tutor|sir|madam)\b",
+        r"\b(?:madam|ma'?am|sir)\b[^.?!]{0,20}\bpadh\w*[^.?!]{0,20}\bya\b[^.?!]{0,10}\b(?:sir|madam)\b",
+        r"\bpadh\w*[^.?!]{0,10}\b(?:madam\s+ya\s+sir|sir\s+ya\s+madam)\b",
+    ),
+    "marks_guarantee": _hindi(
+        rf"(?:गारंटी|गारन्टी|गैरंटी){_GAP}(?:नंबर|अंक|पास|रि(?:ज|ज\u093c)ल्ट|रैंक|मार्क)",
+        rf"(?:नंबर|अंक|पास|रि(?:ज|ज\u093c)ल्ट|रैंक|मार्क){_GAP}(?:गारंटी|गारन्टी|गैरंटी)",
+        rf"पक्का{_GAP}(?:पास|अंक|रैंक|मार्क)",
+        rf"\b(?:gaa?ranti|guaranty)\b{_GAP}\b(?:marks?|number|pass|result|rank)\b",
+        rf"\b(?:marks?|number|pass|result|rank)\b{_GAP}\bgaa?ranti\b",
+        rf"\bpakk[ai]\b{_GAP}\b(?:marks?|pass|result|rank)\b",
+        r"\d\s*%\s*(?:marks?\s+)?(?:pass|result)?\s*(?:kar(?:wa)?(?:oge|doge|\s+doge|\s+denge)|dilwa\w*)",
+    ),
+    "identity": _hindi(
+        r"(?:आप|तुम)\s+(?:एक\s+)?(?:इंसान|इन्सान|आदमी|रोबोट|बॉट|मशीन)",
+        r"(?:इंसान|इन्सान|आदमी|रोबोट|बॉट)\s+से\s+बात",
+        r"\b(?:aap|ap|tum)\s+(?:ek\s+)?(?:real\s+)?(?:insaa?n|aa?dmi|robot|bot|machine)\b",
+        r"\b(?:insaa?n|aa?dmi|robot|bot)\s+se\s+baat\b",
+    ),
+    "distress": _hindi(
+        rf"{_CHILD_HI}{_GAP}(?:रो\s+रह|रोता|रोती|तनाव|डिप्रेशन|घबरा)",
+        rf"{_CHILD}{_GAP}\b(?:ro\s+rah\w*|rota\s+(?:hai|rehta)|roti\s+(?:hai|rehti)|ghabra\w*|depress\w*|"
+        r"(?:bahut|zyada)\s+(?:stress|tension)|(?:stress|tension)\s+(?:me|mein|se))\b",
+    ),
+}
+
+_DEVANAGARI_RE = re.compile(r"[\u0900-\u097F]")
+_HINDI_CONTACT = "हिंदी में जानकारी के लिए टीम से संपर्क करें: **+91 76111 92227** (कॉल या WhatsApp)।"
+
+
 def policy_reply(message: str) -> Optional[Tuple[str, str]]:
     """Return (intent, reply) when a fixed rule applies, else None."""
+    message = unicodedata.normalize("NFC", message)
     if _CRISIS_RE.search(message) or _CRISIS_MORE_RE.search(message):
         return "crisis", CRISIS_REPLY
-    if _IDENTITY_RE.search(message):
-        return "identity", IDENTITY_REPLY
-    if _ADDITIONAL_NEEDS_RE.search(message):
-        return "additional_needs", NEEDS_REPLY
-    if _CHILD_SAFETY_RE.search(message):
-        return "child_safety", SAFETY_REPLY
-    if _PRIVACY_RE.search(message):
-        return "data_privacy", PRIVACY_REPLY
-    if _MENTOR_ATTRIBUTE_RE.search(message):
-        return "mentor_attribute", ATTRIBUTE_REPLY
-    if _PROMISE_RE.search(message) and _OUTCOME_RE.search(message):
-        return "marks_guarantee", NO_GUARANTEE_REPLY
-    if _DISTRESS_RE.search(message):
-        return "distress", DISTRESS_REPLY
-    return None
+
+    def hit(intent: str, english: Optional[re.Pattern] = None) -> bool:
+        return bool((english and english.search(message)) or _HINDI_RULES[intent].search(message))
+
+    found = None
+    if hit("identity", _IDENTITY_RE):
+        found = "identity", IDENTITY_REPLY
+    elif hit("additional_needs", _ADDITIONAL_NEEDS_RE):
+        found = "additional_needs", NEEDS_REPLY
+    elif hit("child_safety", _CHILD_SAFETY_RE):
+        found = "child_safety", SAFETY_REPLY
+    elif hit("data_privacy", _PRIVACY_RE):
+        found = "data_privacy", PRIVACY_REPLY
+    elif hit("mentor_attribute", _MENTOR_ATTRIBUTE_RE):
+        found = "mentor_attribute", ATTRIBUTE_REPLY
+    elif (_PROMISE_RE.search(message) and _OUTCOME_RE.search(message)) or hit("marks_guarantee"):
+        found = "marks_guarantee", NO_GUARANTEE_REPLY
+    elif hit("distress", _DISTRESS_RE):
+        found = "distress", DISTRESS_REPLY
+    if found and _DEVANAGARI_RE.search(message):
+        return found[0], f"{found[1]}\n\n{_HINDI_CONTACT}"
+    return found
 
 
 # "I don't want a demo, just tell me the price" is a price question. Without
