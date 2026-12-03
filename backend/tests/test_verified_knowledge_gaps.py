@@ -64,7 +64,7 @@ class TestGrade11_12_JEE_NEET_Unsupported:
         # Preserves Grade 3–10 academic structure
         assert "grades 3–10" in reply or "grades 3-10" in reply or "foundation years" in reply
 
-        # Clarifies Confident Speaker / Communicative English is available to learners of all ages
+        # Clarifies Confident Speaker / Confident Speaker is available to learners of all ages
         assert "confident speaker" in reply or "communicative english" in reply
         assert "all ages" in reply
 
@@ -74,7 +74,7 @@ class TestGrade11_12_JEE_NEET_Unsupported:
         assert "planned" not in reply
 
     def test_confident_speaker_for_older_students_not_blocked(self, engine):
-        # A question specifically about Confident Speaker / Communicative English for a Grade 11 student
+        # A question specifically about Confident Speaker / Confident Speaker for a Grade 11 student
         # should direct to the English program, not get confused with academic coaching
         res = engine.handle_message("sess_cs_11", "Can a class 11 student join Confident Speaker?")
         assert "confident speaker" in res.reply.lower() or "communicative english" in res.reply.lower()

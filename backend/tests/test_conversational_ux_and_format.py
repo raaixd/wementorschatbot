@@ -121,7 +121,7 @@ check(
     "Test D: Mentions four curriculum areas",
     (
         "The program covers four curriculum areas:" in res_d.reply
-        or "Communicative English" in res_d.reply
+        or "Confident Speaker" in res_d.reply
         or "Confident Speaker" in res_d.reply
     ),
     res_d.reply,

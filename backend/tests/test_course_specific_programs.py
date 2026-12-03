@@ -97,7 +97,7 @@ class TestCourseSpecificPrograms:
         res = engine.handle_message("test_cs_01", "Tell me about Confident Speaker")
         assert res.intent == "confident_speaker"
         assert res.matched_entry_ids == ["program-confident-speaker"]
-        assert "**Confident Speaker**" in res.reply or "Communicative English" in res.reply
+        assert "**Confident Speaker**" in res.reply or "Confident Speaker" in res.reply
         assert "- **Spoken English**" in res.reply or "- Spoken English" in res.reply
         assert "- **Conversation**" in res.reply or "- Conversation" in res.reply
         assert "- **Public Speaking**" in res.reply or "- Public Speaking" in res.reply

@@ -2066,7 +2066,7 @@ class ConversationEngine:
                 normalized = normalize_query(stripped)
                 word_count = len(stripped.split())
 
-        # Relationship queries between Communicative English and IELTS checked first
+        # Relationship queries between Confident Speaker and IELTS checked first
         if _COMMUNICATIVE_ENGLISH_INCLUDES_IELTS_RE.search(stripped) or _COMMUNICATIVE_ENGLISH_INCLUDES_IELTS_RE.search(
             normalized
         ):

@@ -470,7 +470,7 @@ for query in ["Can a college student apply?", "can college students apply", "is 
     )
     check(
         "answer distinguishes academic programs (no) from Confident Speaker (yes)",
-        "aren't eligible for the academic programs" in r.reply and "Communicative English" in r.reply,
+        "aren't eligible for the academic programs" in r.reply and "Confident Speaker" in r.reply,
         r.reply,
     )
 

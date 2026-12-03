@@ -6,9 +6,11 @@ Facts only the WeMentors team can supply. Until they are answered, the bot says 
 
 | # | Question | Detail |
 |---|---|---|
-| 1 | Is **Social Studies** taught, and for which grades? | The demo form and some bot replies list it. The course cards and `middle-school-subjects` do not. |
+| 1 | Is **Social Studies** taught beyond the demo form? | The booking form on wementors.co lists it for Grades 3–8, so the bot says so. The course cards and `middle-school-subjects` do not. |
 | 2 | Are **State Boards** supported? | The knowledge base says yes. The website FAQ lists only CBSE, ICSE, IGCSE and IB. |
 | 3 | Is the **24-hour** reply promise accurate? | The website and `demo-response-time` promise it. |
+| 3a | Is **Business English** still offered under Confident Speaker? | wementors.co lists Spoken English, Public Speaking and Interview Skills. The bot's fixed backup replies and `confident-speaker-business-english` also mention Business English and Conversation. |
+| 3b | Should wementors.co list **IELTS**? | The site names it only as a form option ("IELTS Training"). The bot describes Academic & General preparation, mock evaluations and speaking clinics, none of which the site publishes yet. |
 
 ## Sensitive topics (answered by fixed replies today)
 

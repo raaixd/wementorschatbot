@@ -1,6 +1,6 @@
 """
 Test suite for verified WeMentors knowledge and behavior:
-- Confident Speaker 4 curriculum areas (Public Speaking, Business English, General Communicative Skills, IELTS Preparation)
+- Confident Speaker 4 curriculum areas (Public Speaking, Business English, General Communicative Skills, IELTS Training)
 - Online class delivery (WeMentors LMS + Google Meet)
 - Regular class duration (~50 min) vs free demo class duration (30 min)
 - Class frequency (Academic typically 5/week vs Confident Speaker typically 3-5/week)
@@ -13,6 +13,7 @@ Test suite for verified WeMentors knowledge and behavior:
 """
 
 import os
+import re
 import sys
 
 import pytest
@@ -388,7 +389,7 @@ class TestVerifiedKnowledgeAndCurriculum:
         # Explicit overview asks continue to return full overview
         res_cs = engine.handle_message("sess_41_cs", "Tell me about Confident Speaker")
         assert res_cs.intent == "confident_speaker"
-        assert "**Confident Speaker**" in res_cs.reply or "Communicative English" in res_cs.reply
+        assert "**Confident Speaker**" in res_cs.reply or "Confident Speaker" in res_cs.reply
 
         res_mentor = engine.handle_message("sess_41_mentor", "How does mentoring work?")
         assert res_mentor.intent == "mentoring_approach"
@@ -421,7 +422,7 @@ class TestVerifiedKnowledgeAndCurriculum:
         assert (
             "The program covers four curriculum areas:" in res.reply
             or "The program covers core curriculum areas:" in res.reply
-            or "Communicative English" in res.reply
+            or "Confident Speaker" in res.reply
         )
         assert "Public Speaking" in res.reply
         assert "Business English" in res.reply
@@ -477,17 +478,17 @@ class TestVerifiedKnowledgeAndCurriculum:
                 f"Unexpected active_program: {mem.active_program}"
             )
 
-    # 46. Verified Communicative English knowledge retrieval & grounding coverage
+    # 46. Verified Confident Speaker knowledge retrieval & grounding coverage
     def test_46_communicative_english_verified_knowledge_coverage(self, engine):
         queries = [
-            ("What is Communicative English?", ["confidence", "speak", "communicate"]),
-            ("Do you offer Communicative English?", ["Communicative", "English"]),
-            ("What does Communicative English cover?", ["Spoken English", "Public Speaking"]),
+            ("What is Confident Speaker?", ["confidence", "speak", "communicate"]),
+            ("Do you offer Confident Speaker?", ["Confident", "Speaker"]),
+            ("What does Confident Speaker cover?", ["Spoken English", "Public Speaking"]),
             ("Do you teach Spoken English?", ["Spoken English"]),
             ("Do you help with conversation?", ["conversation"]),
-            ("Is Communicative English for professionals?", ["professionals"]),
-            ("Is Communicative English for students?", ["students"]),
-            ("Is Communicative English for homemakers?", ["homemakers"]),
+            ("Is Confident Speaker for professionals?", ["professionals"]),
+            ("Is Confident Speaker for students?", ["students"]),
+            ("Is Confident Speaker for homemakers?", ["homemakers"]),
         ]
         for q, expected_terms in queries:
             sess = f"sess_comm_cov_{hash(q)}"
@@ -495,14 +496,14 @@ class TestVerifiedKnowledgeAndCurriculum:
             assert (
                 "confident-speaker-general-communicative" in res.matched_entry_ids
                 or "program-confident-speaker" in res.matched_entry_ids
-                or "English" in res.reply
+                or "Confident Speaker" in res.reply
             ), f"Failed for '{q}'"
             reply_lower = res.reply.lower()
             for term in expected_terms:
                 assert term.lower() in reply_lower, f"Missing term '{term}' in reply for '{q}': {res.reply}"
             # Safety invariants: no unverified pricing, no academic program activation
             assert "per month" not in reply_lower
-            assert "rs. " not in reply_lower
+            assert not re.search(r"\brs\.?\s*\d", reply_lower)  # a price, not the end of "homemakers."
             assert "inr" not in reply_lower
             mem = database.get_conversation_memory(sess)
             assert mem.active_program in (None, "confident_speaker"), f"Unexpected active_program: {mem.active_program}"
