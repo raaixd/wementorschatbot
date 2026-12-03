@@ -110,8 +110,8 @@ def test_ordinary_listing_questions_get_no_caveat(engine, question):
     [
         ("maths mein achhe marks chahiye", "Which class is the learner in?"),
         ("my child is weak in science", "Which class is the learner in?"),
-        ("mujhe english bolna seekhna hai", "Communicative English"),
-        ("i want to improve my spoken english", "Communicative English"),
+        ("mujhe english bolna seekhna hai", "Confident Speaker"),
+        ("i want to improve my spoken english", "Confident Speaker"),
     ],
 )
 def test_stated_needs_get_a_next_step(message, expected):

@@ -19,16 +19,19 @@ def hide_internal_terms(reply: str) -> str:
     return _INTERNAL_SOURCE_RE.sub("in the information we have published", reply)
 
 
-_FORMERLY_RE = re.compile(r"\s*\((?:formerly\s+)?Confident Speaker\)")
-_OLD_NAME_RE = re.compile(r"\bConfident Speaker\b")
+_SAME_NAME_TWICE_RE = re.compile(r"Confident Speaker\s*\((?:formerly |also known as )?Confident Speaker\)")
+_WEBSITE_NAMES = (
+    (re.compile(r"\bCommunicative English\b"), "Confident Speaker"),
+    (re.compile(r"\bIELTS Preparation\b"), "IELTS Training"),
+)
 
 
 def use_current_program_name(question: str, reply: str) -> str:
-    """The website calls the course Communicative English. Parents who use the
-    old name still see it, so they can tell it is the same course."""
-    if "confident speaker" in question.lower():
-        return reply
-    return _OLD_NAME_RE.sub("Communicative English", _FORMERLY_RE.sub("", reply))
+    """Course names are the ones wementors.co shows. An older name from the
+    model or an old canned line is swapped for the website's."""
+    for rule, name in _WEBSITE_NAMES:
+        reply = rule.sub(name, reply)
+    return _SAME_NAME_TWICE_RE.sub("Confident Speaker", reply)
 
 
 # A grade counts only when it is clearly a school grade, so that "on the 7th"
@@ -85,8 +88,8 @@ def need_fallback(message: str) -> Optional[str]:
         return None
     if _SPOKEN_RE.search(message):
         return (
-            "Our **Communicative English** program covers Spoken English, Conversation, Public Speaking and "
-            "Business English, with guided speaking practice and regular feedback.\n\n"
+            "Our **Confident Speaker** program covers Spoken English, Public Speaking and Interview Skills, "
+            "with a conversation-first method and guided speaking practice.\n\n"
             "You can book a free demo to try it."
         )
     if _SCHOOL_RE.search(message):

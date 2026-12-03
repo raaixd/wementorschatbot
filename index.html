@@ -843,8 +843,8 @@ body:has(#modalOverlay.open) #chatbotToggle,body:has(#modalOverlay.open) .chatbo
         <button class="filter-btn" data-filter="foundation">Grade 3–5</button>
         <button class="filter-btn" data-filter="middle">Grade 6–8</button>
         <button class="filter-btn" data-filter="senior">Grade 9–10</button>
-        <button class="filter-btn" data-filter="communicative-english">Communicative English</button>
-        <button class="filter-btn" data-filter="ielts">IELTS Preparation</button>
+        <button class="filter-btn" data-filter="communicative-english">Confident Speaker</button>
+        <button class="filter-btn" data-filter="ielts">IELTS Training</button>
       </div>
       <div class="grid-3" id="coursesPageGrid" style="margin-top:40px;"></div>
     </div>
@@ -1029,8 +1029,8 @@ body:has(#modalOverlay.open) #chatbotToggle,body:has(#modalOverlay.open) .chatbo
     <div class="chatbot-start" id="chatbotStart">
       <button type="button" class="chatbot-card" data-question="What programs do you offer?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span>Programs for my child</span></button>
       <button type="button" class="chatbot-card" data-question="How does the free demo work?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>How the free demo works</span></button>
-      <button type="button" class="chatbot-card" data-question="Tell me about Communicative English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg><span>Spoken English</span></button>
-      <button type="button" class="chatbot-card" data-question="Tell me about IELTS Preparation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>IELTS preparation</span></button>
+      <button type="button" class="chatbot-card" data-question="Tell me about Confident Speaker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg><span>Spoken English</span></button>
+      <button type="button" class="chatbot-card" data-question="Tell me about IELTS Training"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>IELTS Training</span></button>
     </div>
     <div id="chatbotScrollAnchor" class="chatbot-scroll-anchor" aria-hidden="true"></div>
   </div>
@@ -1072,8 +1072,8 @@ const COURSES = [
   { slug:"foundation-3-5", name:"Foundation Years", targetClass:"Grade 3 – 5", subjects:["Mathematics","Science","English","EVS","All Subjects"], features:["Curiosity-first teaching style","Weekly progress notes for parents","Concept games & visual learning"], category:"foundation", description:"Build strong fundamentals across all core subjects with a curiosity-first, gentle approach that makes learning joyful." },
   { slug:"middle-6-8", name:"Middle School — All Subjects", targetClass:"Grade 6 – 8", subjects:["All Subjects","Doubt Solving","Practical Labs"], features:["Concept-first, practical problem sets","Dedicated fortnightly doubt clinics","Progress dashboard access"], category:"middle", description:"Deepen understanding with practical, concept-based learning that prepares students confidently for the senior years." },
   { slug:"senior-9-10", name:"Senior School Focus", targetClass:"Grade 9 – 10", subjects:["Mathematics","Science","Board Prep"], features:["Board-exam-precision coaching","Weekly mock tests with review","Priority doubt-clearing access"], category:"senior", description:"Intensive Maths & Science coaching with board-exam precision, concept clarity and real-world problem solving." },
-  { slug:"communicative-english", name:"Communicative English", targetClass:"ALL AGES", subjects:["Spoken English","Conversation","Public Speaking","Business English"], features:["Real-world communication & fluency","Speaking, listening & vocabulary development","Pathways for students, professionals & homemakers"], category:"communicative-english", description:"Build the confidence to speak, present, interact and communicate effectively in English." },
-  { slug:"ielts-preparation", name:"IELTS Preparation", targetClass:"ALL AGES", subjects:["IELTS Academic","IELTS General","Band Score Mastery","Mock Tests","1:1 Speaking"], features:["Targeted Band 7.5+ strategies & diagnostic assessment","Extensive practice across Reading, Writing, Listening & Speaking","1-on-1 speaking clinics and detailed essay review"], category:"ielts", description:"Comprehensive preparation for Academic & General IELTS with targeted band score training and live mock evaluations." }
+  { slug:"spoken-english", name:"Confident Speaker", targetClass:"All ages", subjects:["Spoken English","Public Speaking","Interview Skills"], features:["Conversation-first method, no rote grammar drills","Small batches for maximum speaking time","Tracks for students, professionals & homemakers"], category:"communicative-english", description:"Practical, conversation-driven English coaching for school life, careers and everyday confidence." },
+  { slug:"ielts-training", name:"IELTS Training", targetClass:"ALL AGES", subjects:["IELTS Academic","IELTS General","Band Score Mastery","Mock Tests","1:1 Speaking"], features:["Targeted Band 7.5+ strategies & diagnostic assessment","Extensive practice across Reading, Writing, Listening & Speaking","1-on-1 speaking clinics and detailed essay review"], category:"ielts", description:"Comprehensive preparation for Academic & General IELTS with targeted band score training and live mock evaluations." }
 ];
 
 const FAQS = [

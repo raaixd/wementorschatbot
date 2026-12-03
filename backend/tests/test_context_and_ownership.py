@@ -293,7 +293,7 @@ res_d = client.post(
 )
 check(
     "Explicit switch to Confident Speaker updates program context",
-    ("Communicative English" in res_d.json()["reply"] or "Confident Speaker" in res_d.json()["reply"])
+    ("Confident Speaker" in res_d.json()["reply"] or "Confident Speaker" in res_d.json()["reply"])
     and ("speaking" in res_d.json()["reply"].lower() or "communication" in res_d.json()["reply"].lower()),
 )
 ctx_mem = database.get_conversation_memory(ctx_sid)

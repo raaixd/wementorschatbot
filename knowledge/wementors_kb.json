@@ -419,8 +419,8 @@
       "answer": "WeMentors offers these programs/courses:",
       "follow_ups": [
         "Tell me more about the first one.",
-        "What is Communicative English?",
-        "What is IELTS Preparation?"
+        "What is Confident Speaker?",
+        "What is IELTS Training?"
       ],
       "confidence": "verified",
       "list_ids": [
@@ -435,8 +435,8 @@
         "Foundation Years (Grades 3-5) — core subjects with a focus on strong fundamentals",
         "Middle School (Grades 6-8) — core subjects, doubt-solving, and practical labs",
         "Senior School Focus (Grades 9-10) — Maths, Science, and board-exam preparation",
-        "Communicative English — Spoken English, Public Speaking, and Interview Skills",
-        "IELTS Preparation — Academic & General IELTS preparation with targeted band score training and live mock evaluations"
+        "Confident Speaker — Spoken English, Public Speaking, and Interview Skills",
+        "IELTS Training — Academic & General IELTS preparation with targeted band score training and live mock evaluations"
       ]
     },
     {
@@ -814,7 +814,7 @@
     {
       "id": "program-confident-speaker",
       "category": "programs",
-      "question": "What is the Communicative English program?",
+      "question": "What is the Confident Speaker program?",
       "phrasings": [
         "confident speaker",
         "spoken english program",
@@ -867,7 +867,10 @@
         "communicative english program",
         "communicative english course",
         "what does communicative english cover",
-        "communicative english curriculum"
+        "communicative english curriculum",
+        "confident speaker program",
+        "confident speaker course",
+        "what does confident speaker cover"
       ],
       "keywords": [
         "communication",
@@ -890,9 +893,10 @@
         "business english",
         "general communicative skills",
         "curriculum",
-        "communicative english"
+        "communicative english",
+        "confident speaker"
       ],
-      "answer": "**Communicative English**\n\nBuild the confidence to speak, present, interact and communicate effectively in English.\n\n**Grades:** All Ages (students, college learners, professionals, and homemakers)\n\n**Curriculum & Areas:**\n- Spoken English\n- Conversation\n- Public Speaking\n- Business English\n\n**Key features:**\n- Real-world communication & fluency\n- Speaking, listening & vocabulary development\n- Pathways for students, professionals & homemakers\n- Small batches with individual attention for maximum speaking time\n\nReady to explore the program? You can book a free 30-minute demo using the **Book Free Demo** button.",
+      "answer": "**Confident Speaker**\n\nPractical, conversation-driven English coaching for school life, careers and everyday confidence.\n\n**Who it's for:** All ages (students, professionals, and homemakers)\n\n**Focus:**\n- Spoken English\n- Public Speaking\n- Interview Skills\n\n**Key features:**\n- Conversation-first method, no rote grammar drills\n- Small batches for maximum speaking time\n- Tracks for students, professionals & homemakers\n\nReady to explore the program? You can book a free 30-minute demo using the **Book Free Demo** button.",
       "follow_ups": [
         "Is a demo class available?",
         "How can I contact WeMentors?"
@@ -902,14 +906,13 @@
       "grade_range": "all_ages",
       "subjects": [
         "Spoken English",
-        "Conversation",
         "Public Speaking",
-        "Business English"
+        "Interview Skills"
       ],
       "features": [
-        "Real-world communication & fluency",
-        "Speaking, listening & vocabulary development",
-        "Pathways for students, professionals & homemakers"
+        "Conversation-first method, no rote grammar drills",
+        "Small batches for maximum speaking time",
+        "Tracks for students, professionals & homemakers"
       ]
     },
     {
@@ -941,7 +944,7 @@
         "one-to-one",
         "how it works"
       ],
-      "answer": "The Communicative English program is taught one-to-one or in small batches of up to eight students. Learners work with a personal mentor through guided speaking practice, practical conversation, and regular feedback. The curriculum covers Spoken English, Conversation, Public Speaking, and Business English, with the goal of building confidence in speaking. IELTS Preparation is a separate course.\n\nYou can click **Book Free Demo** at the top-right of the website to experience a trial session.",
+      "answer": "The Confident Speaker program is taught one-to-one or in small batches of up to eight students. Learners work with a personal mentor through guided speaking practice, practical conversation, and regular feedback, using a conversation-first method rather than rote grammar drills.\n\nYou can click **Book Free Demo** at the top-right of the website to experience a trial session.",
       "follow_ups": [
         "Who is the program for?",
         "Is a demo class available?"
@@ -995,7 +998,7 @@
         "interview skills",
         "speaking skills"
       ],
-      "answer": "The Communicative English program covers four curriculum areas: Spoken English, Conversation, Public Speaking, and Business English. It focuses on real-world development rather than rote grammar drills. IELTS Preparation is a separate course, not part of this program.\n\nYou can click **Book Free Demo** at the top-right of the website to experience a trial session.",
+      "answer": "The Confident Speaker program focuses on Spoken English, Public Speaking and Interview Skills. It uses a conversation-first method with no rote grammar drills, and has tracks for students, professionals and homemakers. IELTS Training is separate from this program's curriculum.\n\nYou can click **Book Free Demo** at the top-right of the website to experience a trial session.",
       "confidence": "verified"
     },
     {
@@ -1501,7 +1504,7 @@
     {
       "id": "confident-speaker-general-communicative",
       "category": "programs",
-      "question": "What is the Communicative English program?",
+      "question": "What is the Confident Speaker program?",
       "phrasings": [
         "general communicative skills",
         "everyday english",
@@ -1541,7 +1544,20 @@
         "real-world communication",
         "fluency",
         "vocabulary development",
-        "pathways for students, professionals & homemakers"
+        "pathways for students, professionals & homemakers",
+        "what is confident speaker",
+        "what is the confident speaker program",
+        "do you offer confident speaker",
+        "what does confident speaker cover",
+        "tell me about confident speaker",
+        "confident speaker program",
+        "confident speaker course",
+        "confident speaker",
+        "do you teach public speaking in confident speaker",
+        "do you teach business english in confident speaker",
+        "is confident speaker for professionals",
+        "is confident speaker for students",
+        "is confident speaker for homemakers"
       ],
       "keywords": [
         "general communicative skills",
@@ -1562,20 +1578,20 @@
         "professionals",
         "homemakers",
         "all ages",
-        "pathways"
+        "pathways",
+        "confident speaker"
       ],
-      "answer": "Build the confidence to speak, present, interact and communicate effectively in English.\n\n**Curriculum & Areas:**\n- Spoken English\n- Conversation\n- Public Speaking\n- Business English\n\n**Key details:**\n- Real-world communication & fluency\n- Speaking, listening & vocabulary development\n- Pathways for students, professionals & homemakers\n\nGeneral Communicative Skills focuses on practical daily conversation and guided speaking practice with individual attention from a personal mentor, rather than rote grammar drills.\n\nReady to explore the program? You can book a free 30-minute demo using the **Book Free Demo** button.",
+      "answer": "**Confident Speaker**\n\nPractical, conversation-driven English coaching for school life, careers and everyday confidence.\n\n**Who it's for:** All ages (students, professionals, and homemakers)\n\n**Focus:**\n- Spoken English\n- Public Speaking\n- Interview Skills\n\n**Key features:**\n- Conversation-first method, no rote grammar drills\n- Small batches for maximum speaking time\n- Tracks for students, professionals & homemakers\n\nReady to explore the program? You can book a free 30-minute demo using the **Book Free Demo** button.",
       "confidence": "verified",
       "subjects": [
         "Spoken English",
-        "Conversation",
         "Public Speaking",
-        "Business English"
+        "Interview Skills"
       ],
       "features": [
-        "Real-world communication & fluency",
-        "Speaking, listening & vocabulary development",
-        "Pathways for students, professionals & homemakers"
+        "Conversation-first method, no rote grammar drills",
+        "Small batches for maximum speaking time",
+        "Tracks for students, professionals & homemakers"
       ],
       "program": "confident_speaker",
       "grade_range": "all_ages"
@@ -1583,7 +1599,7 @@
     {
       "id": "confident-speaker-ielts",
       "category": "programs",
-      "question": "What is the IELTS Preparation course?",
+      "question": "What is the IELTS Training course?",
       "phrasings": [
         "do you offer ielts preparation",
         "ielts preparation",
@@ -1616,7 +1632,12 @@
         "detailed essay review",
         "diagnostic assessment",
         "targeted band 7.5+ strategies",
-        "band 7.5+"
+        "band 7.5+",
+        "do you offer ielts training",
+        "ielts training",
+        "what is ielts training",
+        "what is the ielts training program",
+        "what does ielts training cover"
       ],
       "keywords": [
         "ielts",
@@ -1641,9 +1662,10 @@
         "speaking",
         "band 7.5+",
         "diagnostic assessment",
-        "strategies"
+        "strategies",
+        "ielts training"
       ],
-      "answer": "## IELTS Preparation\n\nComprehensive preparation for **Academic & General IELTS** with targeted band score training and **live mock evaluations**.\n\n### What it covers\n\n- **IELTS Academic**\n- **IELTS General**\n- **Band Score Mastery**\n- **Mock Tests**\n- **1:1 Speaking**\n\n### Key preparation\n\n- **Targeted Band 7.5+ strategies & diagnostic assessment**\n- Practice across **Reading, Writing, Listening & Speaking**\n- **1-on-1 speaking clinics**\n- **Detailed essay review**\n\nReady to explore the program? You can book a free 30-minute demo using the **Book Free Demo** button.",
+      "answer": "## IELTS Training\n\nComprehensive preparation for **Academic & General IELTS** with targeted band score training and **live mock evaluations**.\n\n### What it covers\n\n- **IELTS Academic**\n- **IELTS General**\n- **Band Score Mastery**\n- **Mock Tests**\n- **1:1 Speaking**\n\n### Key preparation\n\n- **Targeted Band 7.5+ strategies & diagnostic assessment**\n- Practice across **Reading, Writing, Listening & Speaking**\n- **1-on-1 speaking clinics**\n- **Detailed essay review**\n\nOn the demo booking form, IELTS Training is one of the subject options under Spoken English & Communication.\n\nReady to explore the program? You can book a free 30-minute demo using the **Book Free Demo** button.",
       "confidence": "verified",
       "subjects": [
         "IELTS Academic",
@@ -2065,9 +2087,63 @@
         "started",
         "new academy"
       ],
-      "answer": "WeMentors Academy is a new mentoring practice, started from a shared belief that every student learns differently and deserves to be taught that way, because crowded classrooms and one-size-fits-all coaching leave too many students behind. Its mission is to give every student, wherever they live, access to a mentor who knows them by name.",
+      "answer": "WeMentors Academy is a new mentoring practice, started from a shared belief that every student learns differently and deserves to be taught that way, because crowded classrooms and one-size-fits-all coaching leave too many students behind. Its mission is to give every student, wherever they live, access to a mentor who knows them by name. Its vision is a world where personalized mentoring isn't a luxury reserved for a few, but the default way students learn. The academy says every decision, from batch size to session length, is made by asking what actually helps the student in front of them.",
       "follow_ups": [
         "What programs does WeMentors offer?"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "id": "demo-form-subjects",
+      "category": "scheduling",
+      "question": "Which subjects can I choose on the demo booking form?",
+      "phrasings": [
+        "which subjects can i pick for the demo",
+        "what subjects are listed on the booking form",
+        "do you teach social studies",
+        "is social studies available",
+        "can i book a demo for english or social studies",
+        "which subjects for grade 9 and 10",
+        "what can i choose when booking a demo"
+      ],
+      "keywords": [
+        "social studies",
+        "form",
+        "subject options",
+        "physics",
+        "chemistry",
+        "biology"
+      ],
+      "answer": "The demo booking form on the website lets you choose subjects by grade:\n- **Grades 3–8:** Mathematics, Science, Social Studies, English\n- **Grades 9–10:** Mathematics, Science (Physics, Chemistry, Biology)\n- **Spoken English & Communication:** Spoken English, IELTS Training, Communication Skills, 1:1 Coaching\n\nThese are the options on the form. The team confirms the details when they contact you about your demo.",
+      "follow_ups": [
+        "What does the demo booking form ask for?",
+        "How can I book a demo class?"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "id": "demo-form-fields",
+      "category": "scheduling",
+      "question": "What does the demo booking form ask for?",
+      "phrasings": [
+        "what details do i need to book a demo",
+        "what information is needed for the demo form",
+        "what do i fill in to book a demo",
+        "what does the booking form ask",
+        "which details are required for demo"
+      ],
+      "keywords": [
+        "form fields",
+        "details required",
+        "email",
+        "mobile",
+        "date",
+        "notes"
+      ],
+      "answer": "The demo booking form asks for:\n- Student name\n- Parent / guardian name\n- Email address\n- Mobile number\n- Class / grade\n- Subject(s) interested in\n- Preferred demo date\n- Preferred time slot\n- Additional notes (optional)\n\nThe team will reach out within 24 hours to schedule your demo class.",
+      "follow_ups": [
+        "Which time slots can I choose for a demo class?",
+        "Which subjects can I choose on the demo booking form?"
       ],
       "confidence": "verified"
     }
