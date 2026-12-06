@@ -32,7 +32,13 @@ def between(text: str, start: str, end: str, include_end: bool = True) -> str:
 
 def build_parts(src: str):
     style = between(src, '<style id="chatbot-styles">', "</style>")
+    # The avatar beside each bot message is a CSS background pointing at a logo file that
+    # only exists next to index.html. The logo script below supplies the website's own.
+    style = style.replace('url("wm_brand_logo.png")', "none")
     markup = between(src, "<!-- WeMentors chatbot: added", "<script>", include_end=False).rstrip() + "\n"
+    # index.html serves its own logo file; on another host that path would be a 404.
+    # The logo script below fills in the website's own logo.
+    markup = markup.replace('href="wm_brand_logo.png"', 'href=""')
     js_start = src.index("/* ---------------- WeMentors chatbot ---------------- */")
     js_end = src.rindex("})();") + len("})();")
     js = src[js_start:js_end]
@@ -49,6 +55,9 @@ def build_parts(src: str):
         "  var uri = (typeof LOGO_DATA_URI !== 'undefined') ? LOGO_DATA_URI\n"
         "    : (document.querySelector('.brand-logo-img') || {}).src;\n"
         "  if (!uri) return;\n"
+        "  var css = document.createElement('style');\n"
+        "  css.textContent = '.chatbot-assistant::before,.chatbot-typing::before{background-image:url(\"' + uri + '\")}';\n"
+        "  document.head.appendChild(css);\n"
         "  document.querySelectorAll('.chatbot-logo-img-el').forEach(function (el) {\n"
         "    el.setAttribute('href', uri);\n"
         "    el.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', uri);\n"

@@ -1429,6 +1429,20 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
   // to the local dev server used by README's setup instructions.
   const API_BASE = window.CHATBOT_API_URL || (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' ? 'http://127.0.0.1:8000' : '');
 
+  // Some browsers and preview panes block sessionStorage and throw when it is
+  // touched. The chat must still open then, so fall back to memory.
+  const chatStore = (function () {
+    const memory = {};
+    return {
+      get(key) {
+        try { return window.sessionStorage.getItem(key); } catch (e) { return Object.prototype.hasOwnProperty.call(memory, key) ? memory[key] : null; }
+      },
+      set(key, value) {
+        try { window.sessionStorage.setItem(key, value); } catch (e) { memory[key] = String(value); }
+      },
+    };
+  })();
+
   const chatbotToggle = document.getElementById('chatbotToggle');
   const chatbotPanel = document.getElementById('chatbotPanel');
   const chatbotForm = document.getElementById('chatbotForm');
@@ -1444,10 +1458,10 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
   const SESSION_KEY = 'wementorsChatSessionId';
 
   function getSessionId() {
-    let id = sessionStorage.getItem(SESSION_KEY);
+    let id = chatStore.get(SESSION_KEY);
     if (!id) {
       id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `sess-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-      sessionStorage.setItem(SESSION_KEY, id);
+      chatStore.set(SESSION_KEY, id);
     }
     return id;
   }
@@ -1845,7 +1859,7 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
       const data = await response.json();
       if (data.session_id) {
         sessionId = data.session_id;
-        sessionStorage.setItem(SESSION_KEY, sessionId);
+        chatStore.set(SESSION_KEY, sessionId);
       }
       return {
         reply: data.reply || "I couldn't find an answer to that.",
@@ -2050,7 +2064,7 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
   let teaserTimers = [];
 
   function rememberTeaser() {
-    sessionStorage.setItem(TEASER_KEY, '1');
+    chatStore.set(TEASER_KEY, '1');
     teaserTimers.forEach(clearTimeout);
   }
 
@@ -2058,10 +2072,10 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
     if (chatbotTeaser) chatbotTeaser.classList.remove('visible');
   }
 
-  if (chatbotTeaser && !sessionStorage.getItem(TEASER_KEY)) {
+  if (chatbotTeaser && !chatStore.get(TEASER_KEY)) {
     teaserTimers.push(setTimeout(() => {
       if (chatbotPanel.classList.contains('open')) return;
-      sessionStorage.setItem(TEASER_KEY, '1');
+      chatStore.set(TEASER_KEY, '1');
       chatbotTeaser.classList.add('visible');
       teaserTimers.push(setTimeout(hideTeaser, 12000));
     }, 3000));
