@@ -1,0 +1,609 @@
+{
+ "label": "before_heldout_local",
+ "base": "http://127.0.0.1:8103",
+ "overall": {
+  "n": 65,
+  "mean_ms": 1223.2,
+  "median_ms": 959.7,
+  "p90_ms": 1867.5,
+  "max_ms": 4580.8,
+  "errors": 0
+ },
+ "by_group": {
+  "heldout": {
+   "n": 65,
+   "mean_ms": 1223.2,
+   "median_ms": 959.7,
+   "p90_ms": 1867.5,
+   "max_ms": 4580.8,
+   "errors": 0
+  }
+ },
+ "rows": [
+  {
+   "ms": 962.7096420008456,
+   "status": 200,
+   "reply": "I can help with WeMentors\u2019 programs, Grades 9\u201310 learning support, Confident Speaker, IELTS Training, mentor details, or booking a free demo. What would you like to know?",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "hello",
+   "turn": 1
+  },
+  {
+   "ms": 795.4795640034718,
+   "status": 200,
+   "reply": "I can help with WeMentors\u2019 programs, Grades 9\u201310 learning support, Confident Speaker, IELTS Training, mentor details, or booking a free demo. What would you like to know?",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "hii",
+   "turn": 1
+  },
+  {
+   "ms": 959.660881999298,
+   "status": 200,
+   "reply": "Good evening. I can help with WeMentors\u2019 programs, mentoring approach, or demo process. What would you like to know?",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "good evening",
+   "turn": 1
+  },
+  {
+   "ms": 762.1530019969214,
+   "status": 200,
+   "reply": "You're very welcome. Let me know if you need help with anything else.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "thanks a lot",
+   "turn": 1
+  },
+  {
+   "ms": 983.908740003244,
+   "status": 200,
+   "reply": "Goodbye. Feel free to reach out whenever you have more questions.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "ok bye",
+   "turn": 1
+  },
+  {
+   "ms": 1093.5906999948202,
+   "status": 200,
+   "reply": "WeMentors offers the following programs and courses:\n\n- **Foundation Years (Grades 3\u20135)** \u2014 core subjects with a focus on strong fundamentals\n- **Middle School (Grades 6\u20138)** \u2014 core subjects, doubt-solving, and practical labs\n- **Senior School Focus (Grades 9\u201310)** \u2014 Maths, Science, and board-exam preparation\n- **Confident Speaker** \u2014 Spoken English, Public Speaking, and Interview Skills\n- **IELTS Training** \u2014 Academic & General IELTS preparation with targeted band score training and live mock evaluations",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "what courses do u have",
+   "turn": 1
+  },
+  {
+   "ms": 958.2163309969474,
+   "status": 200,
+   "reply": "WeMentors offers these programs and courses:\n\n- **Foundation Years (Grades 3-5)** \u2014 core subjects with a focus on strong fundamentals\n- **Middle School (Grades 6-8)** \u2014 core subjects, doubt-solving, and practical labs\n- **Senior School Focus (Grades 9-10)** \u2014 Maths, Science, and board-exam preparation\n- **Confident Speaker** \u2014 Spoken English, Public Speaking, and Interview Skills\n- **IELTS Training** \u2014 Academic & General IELTS preparation with targeted band score training and live mock evaluations",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "tell me about your courses",
+   "turn": 1
+  },
+  {
+   "ms": 1435.83090500033,
+   "status": 200,
+   "reply": "Fee details are not published, since pricing depends on the grade, subject, and mentoring format. Please contact the WeMentors team directly at admin@wementors.co or via phone/WhatsApp at +91 76111 92227 to discuss current fees and tailored program pricing.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "can you tell me about the fees",
+   "turn": 1
+  },
+  {
+   "ms": 904.9920559991733,
+   "status": 200,
+   "reply": "Fee details are not published, since pricing depends on grade, subject, and mentoring format. Please contact the WeMentors team directly at admin@wementors.co or +91 76111 92227 for current fees and tailored program pricing.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "how much do you charge",
+   "turn": 1
+  },
+  {
+   "ms": 749.3572550010867,
+   "status": 200,
+   "reply": "Yes, WeMentors offers a free 30-minute demo class with no obligation to continue. \n\n**Book Free Demo**",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "is there any free trial",
+   "turn": 1
+  },
+  {
+   "ms": 944.4800429992029,
+   "status": 200,
+   "reply": "To enroll your child, follow these steps:\n\n- **Book a free demo class** using the **Book Free Demo** option on the website or by contacting the team directly.\n- **Meet a mentor and complete a short diagnostic** to identify strengths and learning gaps.\n- **Receive a personalized learning-plan recommendation** tailored to your child's board, pace, and goals.\n- **Confirm enrollment and details** with the WeMentors team.\n\n**Book Free Demo**",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "how do i enroll my kid",
+   "turn": 1
+  },
+  {
+   "ms": 959.7406630055048,
+   "status": 200,
+   "reply": "WeMentors Academy's co-founders and directors are:\n\n- **Dr. Saba Nasreen Khan** (English Communication)\n- **Mrs. Sidra Nafees** (Academics)",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "who is the owner of wementors",
+   "turn": 1
+  },
+  {
+   "ms": 1116.070228999888,
+   "status": 200,
+   "reply": "WeMentors supports CBSE, ICSE, IGCSE, IB, and State Board curricula.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "which boards do you follow",
+   "turn": 1
+  },
+  {
+   "ms": 766.6816919954726,
+   "status": 200,
+   "reply": "Yes, WeMentors provides study material and mock tests aligned to each board's syllabus and pace.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "do you provide notes",
+   "turn": 1
+  },
+  {
+   "ms": 1238.0861710043973,
+   "status": 200,
+   "reply": "Yes, WeMentors supports the CBSE curriculum alongside ICSE, IGCSE, IB, and State Board curricula.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "is cbse syllabus covered",
+   "turn": 1
+  },
+  {
+   "ms": 641.5298710053321,
+   "status": 200,
+   "reply": "Classes are usually around 50 minutes per session. Trial demo sessions are 30 minutes long.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "how long is one class",
+   "turn": 1
+  },
+  {
+   "ms": 831.7903030037996,
+   "status": 200,
+   "reply": "The demo booking form lets you select from these preferred time slots:\n\n- **9:00 AM \u2013 11:00 AM**\n- **11:00 AM \u2013 1:00 PM**\n- **3:00 PM \u2013 5:00 PM**\n- **5:00 PM \u2013 7:00 PM**\n- **7:00 PM \u2013 9:00 PM**",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "what are the timings of the demo",
+   "turn": 1
+  },
+  {
+   "ms": 910.6804200055194,
+   "status": 200,
+   "reply": "Yes, you can reach out to the WeMentors team at any time, and they will adjust your mentor, batch, or timing to fit your student's evolving needs.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "can my child switch to another mentor",
+   "turn": 1
+  },
+  {
+   "ms": 978.2865450033569,
+   "status": 200,
+   "reply": "Yes, students are evaluated after each chapter in academic programs, and weekly mock tests with review are conducted in the Senior School Focus program. Live mock evaluations are also part of IELTS Training.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "do you take tests",
+   "turn": 1
+  },
+  {
+   "ms": 1555.7927650006604,
+   "status": 200,
+   "reply": "Yes, all WeMentors classes and mentoring sessions are conducted 100% live and online. Students attend remotely from home anywhere worldwide, using the WeMentors LMS platform for learning activities and Google Meet for interactive live sessions with digital whiteboard support.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "is it online",
+   "turn": 1
+  },
+  {
+   "ms": 823.4971850033617,
+   "status": 200,
+   "reply": "Refunds are handled case by case and depend on the individual situation. Please contact the WeMentors team directly at admin@wementors.co or via phone/WhatsApp at +91 76111 92227 to discuss your specific case.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "can i get a refund",
+   "turn": 1
+  },
+  {
+   "ms": 799.5558950060513,
+   "status": 200,
+   "reply": "Batches are typically one-on-one or capped at up to eight students, allowing learners to receive individual attention.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "how many students are in one batch",
+   "turn": 1
+  },
+  {
+   "ms": 1295.1172859975486,
+   "status": 200,
+   "reply": "Yes, WeMentors provides dedicated doubt-solving sessions. Some programs also include fortnightly doubt clinics or priority doubt-clearing access.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "are there doubt sessions",
+   "turn": 1
+  },
+  {
+   "ms": 1018.097628999385,
+   "status": 200,
+   "reply": "The Confident Speaker program is a practical, conversation-driven English coaching course designed for school life, careers, and everyday confidence. \n\n- **Who it's for**: Students, professionals, and homemakers\n- **Focus**: Spoken English, Public Speaking, and Interview Skills\n- **Key features**: Conversation-first method with no rote grammar drills, small batches for maximum speaking time, and dedicated tracks for different learner groups",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "what is confident speaker",
+   "turn": 1
+  },
+  {
+   "ms": 884.6915410031215,
+   "status": 200,
+   "reply": "Yes, WeMentors offers comprehensive IELTS Training covering Academic and General IELTS with targeted band score training and live mock evaluations.\n\nReady to experience a session? You can book a free 30-minute demo using the **Book Free Demo** button.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "do you offer ielts coaching",
+   "turn": 1
+  },
+  {
+   "ms": 1284.953009999299,
+   "status": 200,
+   "reply": "WeMentors offers comprehensive preparation for Academic and General IELTS with targeted band score training and live mock evaluations. \n\n- **What it covers**: IELTS Academic, IELTS General, Band Score Mastery, Mock Tests, and 1:1 Speaking.\n- **Key preparation**: Targeted Band 7.5+ strategies and diagnostic assessment, extensive practice across Reading, Writing, Listening & Speaking, 1-on-1 speaking clinics, and detailed essay review.\n- **Demo option**: On the demo booking form, IELTS Training is available as a subject option under Spoken English & Communication.\n\nReady to explore the program? You can book a free 30-minute demo using the **Book Free Demo** button.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "ielts details",
+   "turn": 1
+  },
+  {
+   "ms": 749.8584849963663,
+   "status": 200,
+   "reply": "The Confident Speaker program is designed for school and college students, working professionals, businesspersons, and homemakers.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "who can join confident speaker",
+   "turn": 1
+  },
+  {
+   "ms": 817.8015059966128,
+   "status": 200,
+   "reply": "Demo sessions are 30 minutes long. When booking a demo, you can request one of these preferred time slots: 9:00 AM \u2013 11:00 AM, 11:00 AM \u2013 1:00 PM, 3:00 PM \u2013 5:00 PM, 5:00 PM \u2013 7:00 PM, or 7:00 PM \u2013 9:00 PM. \n\n**Book Free Demo**",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "what time is the demo",
+   "turn": 1
+  },
+  {
+   "ms": 4580.827440993744,
+   "status": 200,
+   "reply": "Phone / WhatsApp: +91 76111 92227 (alternate numbers: +91 90398 03526, +91 88719 34995). Email: admin@wementors.co",
+   "intent": "faq",
+   "group": "heldout",
+   "question": "give me your whatsapp number",
+   "turn": 1
+  },
+  {
+   "ms": 4010.196309995081,
+   "status": 200,
+   "reply": "Phone / WhatsApp: +91 76111 92227 (alternate numbers: +91 90398 03526, +91 88719 34995). Email: admin@wementors.co",
+   "intent": "faq",
+   "group": "heldout",
+   "question": "contact details please",
+   "turn": 1
+  },
+  {
+   "ms": 1830.1216990003013,
+   "status": 200,
+   "reply": "Yes, WeMentors offers the Senior School Focus program for students in Grades 9 and 10. This program provides intensive coaching in Mathematics and Science, along with board-exam preparation.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "do you teach class 9",
+   "turn": 1
+  },
+  {
+   "ms": 1867.5073240010533,
+   "status": 200,
+   "reply": "WeMentors does not offer academic programs or coaching for Grade 12. Our academic mentoring programs are limited to Grades 3\u201310.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "do you teach 12th",
+   "turn": 1
+  },
+  {
+   "ms": 4006.7777929943986,
+   "status": 200,
+   "reply": "Yes! Anyone globally can join from any country. All WeMentors classes and mentoring sessions are conducted 1-on-1 live and online, so learners can join from Saudi Arabia, the UAE, the US, the UK, India, or anywhere else in the world. Sessions and schedules are flexible and can be coordinated to fit your local time zone.\n\nYou can explore our academic mentoring programs for Grades 3\u201310, our Confident Speaker program, or our IELTS Training course, or click **Book Free Demo** at the top-right of the website to experience an online session.",
+   "intent": "international_eligibility",
+   "group": "heldout",
+   "question": "can i join from dubai",
+   "turn": 1
+  },
+  {
+   "ms": 1416.4920710027218,
+   "status": 200,
+   "reply": "WeMentors does not provide coaching for competitive exams such as JEE or NEET, and there are no plans to offer them at the moment. Our academic programs are focused on supporting students in Grades 3\u201310.\n\nReady to experience a session? You can book a free 30-minute demo using the **Book Free Demo** button.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "do you have jee coaching",
+   "turn": 1
+  },
+  {
+   "ms": 1034.1711979999673,
+   "status": 200,
+   "reply": "The demo class is a free 30-minute session where you can meet a mentor, complete a short diagnostic related to your chosen subject, and receive a personalized learning-plan recommendation.\n\n**Book Free Demo**",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "what is the demo class",
+   "turn": 1
+  },
+  {
+   "ms": 1672.1793679971597,
+   "status": 200,
+   "reply": "You can book a free demo in either of these ways:\n\n* Use the **Book Free Demo** option at the top-right of the website and enter your details directly.\n* Contact the WeMentors team through phone/WhatsApp at **+91 76111 92227** (alternate numbers: +91 90398 03526, +91 88719 34995) or email at **admin@wementors.co** (Monday to Saturday, 9:00 AM to 8:00 PM IST).\n\n**Book Free Demo**",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "how do i book free demo",
+   "turn": 1
+  },
+  {
+   "ms": 1440.4658909988939,
+   "status": 200,
+   "reply": "WeMentors does not currently offer scholarships or discounts on our programs.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "do you have discounts",
+   "turn": 1
+  },
+  {
+   "ms": 1948.168547001842,
+   "status": 200,
+   "reply": "**Middle School \u2014 All Subjects**\n\nThis program is designed for students in Grades 6\u20138 to deepen their understanding through practical, concept-based learning.\n\n**Key features:**\n- **Curriculum**: Covers all core subjects including Mathematics, Science, and English.\n- **Doubt Solving**: Includes dedicated fortnightly doubt clinics to ensure no learning gaps remain.\n- **Practical Learning**: Features practical labs and practical problem sets to help learners apply theoretical concepts.\n- **Progress Tracking**: Both parents and learners have access to a progress dashboard to monitor academic development and milestones.\n\n**Book Free Demo**",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "tell me about middle school",
+   "turn": 1
+  },
+  {
+   "ms": 2435.11792600475,
+   "status": 200,
+   "reply": "**Senior School Focus** is an intensive coaching program for students in Grades 9\u201310, covering Mathematics, Science, and board-exam preparation.\n\nKey features include:\n- **Board-exam-precision coaching**: Targeted support aligned with board requirements.\n- **Weekly mock tests**: Regular evaluations with detailed reviews to track progress.\n- **Priority doubt-clearing**: Dedicated access to mentors for resolving complex questions.\n\n**Book Free Demo**",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "tell me about senior school focus",
+   "turn": 1
+  },
+  {
+   "ms": 1647.3391719991923,
+   "status": 200,
+   "reply": "**Foundation Years** is a program for students in Grades 3\u20135 that focuses on building strong fundamentals across all core subjects with a curiosity-first, gentle approach.\n\n**Key features:**\n- **Subjects**: Mathematics, Science, English, EVS, and all core subjects.\n- **Teaching Style**: Curiosity-first approach using concept games and visual learning to make the experience joyful.\n- **Parent Support**: Regular weekly progress notes are provided to keep parents informed.\n\n**Book Free Demo**",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "tell me about foundation years",
+   "turn": 1
+  },
+  {
+   "ms": 1514.8523600000772,
+   "status": 200,
+   "reply": "WeMentors provides personalized academic mentoring designed around each learner\u2019s needs, pace, strengths, and learning gaps. Every learner works individually with a dedicated personal mentor who focuses on conceptual understanding rather than rote memorization, with progress tracked and shared with parents every week.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "what is wementors",
+   "turn": 1
+  },
+  {
+   "ms": 963.2548489971668,
+   "status": 200,
+   "reply": "The demo process includes these steps:\n- **Meet a mentor**: Connect with a mentor to experience a live session.\n- **Complete a diagnostic**: Take a short diagnostic assessment related to the relevant subject.\n- **Get a plan**: Receive a personalized learning-plan recommendation.\n\n**Book Free Demo**",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "how does the demo work",
+   "turn": 1
+  },
+  {
+   "ms": 796.8610070020077,
+   "status": 200,
+   "reply": "WeMentors Academy is a new mentoring practice started from a shared belief that every student learns differently and deserves to be taught that way, rather than being left behind by crowded classrooms and one-size-fits-all coaching.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "when was wementors started",
+   "turn": 1
+  },
+  {
+   "ms": 1516.3001879991498,
+   "status": 200,
+   "reply": "WeMentors Academy's co-founders and directors are:\n\n- **Dr. Saba Nasreen Khan** (English Communication): Ph.D. in English Literature, TEFL Certified, IELTS Band 8.0\n- **Mrs. Sidra Nafees** (Academics): M.Sc. Biotechnology (Gold Medalist), B.Ed.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "who teaches here",
+   "turn": 1
+  },
+  {
+   "ms": 921.6021769971121,
+   "status": 200,
+   "reply": "WeMentors offers one-on-one mentoring as well as small batches capped at up to eight students, ensuring learners receive individual attention.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "are classes one to one",
+   "turn": 1
+  },
+  {
+   "ms": 815.7317100049113,
+   "status": 200,
+   "reply": "WeMentors does not currently offer academic programs or coaching for Class 12, nor do we teach Class 12 Physics. Our academic mentoring programs support students in Grades 3\u201310.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "do you teach class 12 physics?",
+   "turn": 1
+  },
+  {
+   "ms": 1234.0140800006338,
+   "status": 200,
+   "reply": "Fee details are not published, since pricing depends on grade, subject, and mentoring format. Please contact the WeMentors team directly (Email: admin@wementors.co, Phone/WhatsApp: +91 76111 92227) for current fees and tailored program pricing.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "what is the fee for grade 8?",
+   "turn": 1
+  },
+  {
+   "ms": 896.9493930053432,
+   "status": 200,
+   "reply": "For a student in Grade 5, the best fit is the **Foundation Years** program, which covers Mathematics and other core subjects with a curiosity-first, gentle approach designed to build strong fundamentals. \n\n- **Grades:** 3\u20135\n- **Focus:** Mathematics, Science, English, EVS, and all core subjects\n- **Key features:** Curiosity-first teaching style, weekly progress notes for parents, and concept games & visual learning",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "my daughter is in grade 5 and weak in maths, which program is best",
+   "turn": 1
+  },
+  {
+   "ms": 668.2601229986176,
+   "status": 200,
+   "reply": "I don\u2019t have confirmed information about that. Please ask the team directly: **admin@wementors.co** or **+91 76111 92227** (call or WhatsApp).",
+   "intent": "not_confirmed",
+   "group": "heldout",
+   "question": "can you guarantee 90 percent",
+   "turn": 1
+  },
+  {
+   "ms": 1228.7900279989117,
+   "status": 200,
+   "reply": "**You can book a free demo in either of these ways:**\n\n- **Website Form**: Use the **Book Free Demo** option at the top-right of the website and enter your details directly.\n- **Direct Contact**: Contact the WeMentors team directly through phone/WhatsApp at **+91 76111 92227** (alternate: +91 90398 03526, +91 88719 34995) or email at **admin@wementors.co** (Monday to Saturday, 9:00 AM to 8:00 PM IST).",
+   "intent": "demo_booking",
+   "group": "heldout",
+   "question": "I want to book a demo for Saturday at 5pm",
+   "turn": 1
+  },
+  {
+   "ms": 710.1301709990366,
+   "status": 200,
+   "reply": "I don\u2019t have confirmed information about that. Please ask the team directly: **admin@wementors.co** or **+91 76111 92227** (call or WhatsApp).",
+   "intent": "not_confirmed",
+   "group": "heldout",
+   "question": "can I pay in installments",
+   "turn": 1
+  },
+  {
+   "ms": 860.6592709984398,
+   "status": 200,
+   "reply": "All WeMentors classes and mentoring sessions are conducted 100% live and online. We do not have physical centers or classrooms, so there is no branch in Mumbai; students attend remotely from home anywhere worldwide.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "do you have a branch in Mumbai",
+   "turn": 1
+  },
+  {
+   "ms": 1087.8528590037604,
+   "status": 200,
+   "reply": "Here are the key differences between WeMentors' Middle School and Senior School Focus programs:\n\n- **Middle School (Grades 6\u20138)**: Focuses on all core subjects, doubt-solving, and practical labs to deepen understanding through concept-first, practical problem sets, dedicated fortnightly doubt clinics, and progress dashboard access.\n- **Senior School Focus (Grades 9\u201310)**: Intensive coaching specifically for Mathematics and Science with board-exam precision, featuring board-exam-precision coaching, weekly mock tests with review, and priority doubt-clearing access.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "what is the difference between middle school and senior school",
+   "turn": 1
+  },
+  {
+   "ms": 669.7825570008717,
+   "status": 200,
+   "reply": "I don\u2019t have confirmed information about that. Please ask the team directly: **admin@wementors.co** or **+91 76111 92227** (call or WhatsApp).",
+   "intent": "not_confirmed",
+   "group": "heldout",
+   "question": "does my child need a laptop",
+   "turn": 1
+  },
+  {
+   "ms": 709.7939630039036,
+   "status": 200,
+   "reply": "Yes, the demo class is free and lasts for 30 minutes.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "is the demo free and how long is it",
+   "turn": 1
+  },
+  {
+   "ms": 872.1015470000566,
+   "status": 200,
+   "reply": "I don\u2019t have confirmed information about that. Please ask the team directly: **admin@wementors.co** or **+91 76111 92227** (call or WhatsApp).",
+   "intent": "not_confirmed",
+   "group": "heldout",
+   "question": "which one is better, confident speaker or ielts",
+   "turn": 1
+  },
+  {
+   "ms": 751.9719089978025,
+   "status": 200,
+   "reply": "For Grade 3, our program is **Foundation Years (Grades 3\u20135)**, which includes curiosity-first teaching, concept games and visual learning, and weekly progress notes for parents.\n\nI may not have answered your exact question. For that, contact the team at **admin@wementors.co** or **+91 76111 92227**, or use **Book Free Demo**.",
+   "intent": "partial_answer",
+   "group": "heldout",
+   "question": "do you teach grade 3 maths in hindi",
+   "turn": 1
+  },
+  {
+   "ms": 782.1019620023435,
+   "status": 200,
+   "reply": "IELTS Training at WeMentors is led by Dr. Saba Nasreen Khan, co-founder and director, who holds a Ph.D. in English Literature, is TEFL Certified, and has an IELTS Band 8.0.",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "who teaches ielts",
+   "turn": 1
+  },
+  {
+   "ms": 789.1147799964529,
+   "status": 200,
+   "reply": "I don\u2019t have confirmed information about that. Please ask the team directly: **admin@wementors.co** or **+91 76111 92227** (call or WhatsApp).",
+   "intent": "not_confirmed",
+   "group": "heldout",
+   "question": "my name is Ravi",
+   "turn": 1
+  },
+  {
+   "ms": 2380.9050310010207,
+   "status": 200,
+   "reply": "What would you like to confirm?",
+   "intent": "confirmation_without_clarification",
+   "group": "heldout",
+   "question": "yes",
+   "turn": 1
+  },
+  {
+   "ms": 962.1239920015796,
+   "status": 200,
+   "reply": "I can help with WeMentors\u2019 programs, Grades 9\u201310 learning support, Confident Speaker, IELTS Training, mentor details, or booking a free demo. What would you like to know?",
+   "intent": "llm_answer",
+   "group": "heldout",
+   "question": "tell me more",
+   "turn": 1
+  },
+  {
+   "ms": 710.4759450012352,
+   "status": 200,
+   "reply": "I don\u2019t have confirmed information about that. Please ask the team directly: **admin@wementors.co** or **+91 76111 92227** (call or WhatsApp).",
+   "intent": "not_confirmed",
+   "group": "heldout",
+   "question": "what about the second one",
+   "turn": 1
+  },
+  {
+   "ms": 881.9212000016705,
+   "status": 200,
+   "reply": "I don\u2019t have confirmed information about that. Please ask the team directly: **admin@wementors.co** or **+91 76111 92227** (call or WhatsApp).",
+   "intent": "not_confirmed",
+   "group": "heldout",
+   "question": "how many students in your ielts batch",
+   "turn": 1
+  },
+  {
+   "ms": 613.068521997775,
+   "status": 200,
+   "reply": "I don\u2019t have confirmed information about that. Please ask the team directly: **admin@wementors.co** or **+91 76111 92227** (call or WhatsApp).",
+   "intent": "not_confirmed",
+   "group": "heldout",
+   "question": "can I get a call back tomorrow morning",
+   "turn": 1
+  },
+  {
+   "ms": 1060.0660440031788,
+   "status": 200,
+   "reply": "I don\u2019t have confirmed information about that. Please ask the team directly: **admin@wementors.co** or **+91 76111 92227** (call or WhatsApp).",
+   "intent": "not_confirmed",
+   "group": "heldout",
+   "question": "are the mentors from india",
+   "turn": 1
+  }
+ ]
+}

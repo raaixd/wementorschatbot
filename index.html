@@ -2101,6 +2101,16 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
     if (chatbotSuggestions) chatbotSuggestions.style.display = 'none';
     submitUserMessage(message, 'text_input');
   });
+  // Wake the server while the visitor is still reading the page, so their
+  // first question does not wait for a cold start.
+  (function warmUp() {
+    const ping = () => {
+      try { fetch(`${API_BASE}/health`, { mode: 'cors', cache: 'no-store' }).catch(() => {}); } catch (e) { /* ignore */ }
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(ping, { timeout: 4000 });
+    else setTimeout(ping, 2000);
+    chatbotToggle.addEventListener('click', ping, { once: true });
+  })();
 })();
 </script>
 </body>

@@ -108,6 +108,8 @@ DATABASE_PATH = _get_path("DATABASE_PATH", BACKEND_ROOT / "data" / "chatbot.db")
 ALLOWED_ORIGINS = _get_list(
     "ALLOWED_ORIGINS",
     [
+        "https://wementors.co",
+        "https://www.wementors.co",
         "http://127.0.0.1:5500",
         "http://localhost:5500",
         "http://127.0.0.1:8000",
@@ -222,7 +224,13 @@ LLM_ENABLED = LLM_PROVIDER != "none"
 #   routed  - keyword routing and retrieval choose what the model sees
 # The routed engine is also the backup whenever the model fails.
 ANSWER_MODE = os.getenv("ANSWER_MODE", "full_kb").strip().lower()
+# Answer common questions from pre-written answers (knowledge/fast_answers.json)
+# instead of calling the model. Off switch for comparisons and debugging.
+FAST_ANSWERS_ENABLED = _get_bool("FAST_ANSWERS_ENABLED", True)
 LLM_TIMEOUT_SECONDS = _get_int("LLM_TIMEOUT_SECONDS", 4)
+# If the first model has not answered after this long, ask the next model too
+# and use whichever answers first. 0 turns this off (models are tried in turn).
+LLM_HEDGE_AFTER_SECONDS = float(os.getenv("LLM_HEDGE_AFTER_SECONDS", "1.6"))
 LLM_MAX_TOKENS = _get_int("LLM_MAX_TOKENS", 1000)
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.3"))
 
