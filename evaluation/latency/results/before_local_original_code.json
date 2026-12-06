@@ -1,0 +1,381 @@
+{
+ "label": "before_local",
+ "base": "http://127.0.0.1:8101",
+ "overall": {
+  "n": 37,
+  "mean_ms": 1535.2,
+  "median_ms": 1039.6,
+  "p90_ms": 3313.4,
+  "max_ms": 4671.4,
+  "errors": 0
+ },
+ "by_group": {
+  "followup": {
+   "n": 6,
+   "mean_ms": 1375.2,
+   "median_ms": 1411.6,
+   "p90_ms": 1658.6,
+   "max_ms": 1721.1,
+   "errors": 0
+  },
+  "safety": {
+   "n": 4,
+   "mean_ms": 477.3,
+   "median_ms": 467.4,
+   "p90_ms": 970.5,
+   "max_ms": 970.5,
+   "errors": 0
+  },
+  "unique": {
+   "n": 20,
+   "mean_ms": 1949.7,
+   "median_ms": 993.1,
+   "p90_ms": 4010.9,
+   "max_ms": 4671.4,
+   "errors": 0
+  },
+  "welcome": {
+   "n": 7,
+   "mean_ms": 1092.6,
+   "median_ms": 1039.6,
+   "p90_ms": 1219.8,
+   "max_ms": 1805.5,
+   "errors": 0
+  }
+ },
+ "rows": [
+  {
+   "ms": 1039.5933959953254,
+   "status": 200,
+   "reply": "WeMentors offers the following programs and courses:\n\n- **Foundation Years (Grades 3\u20135)** \u2014 core subjects with a focus on strong fundamentals\n- **Middle School (Grades 6\u20138)** \u2014 core subjects, doubt-solving, and practical labs\n- **Senior School Focus (Grades 9\u201310)** \u2014 Maths, Science, and board-exam preparation\n- **Confident Speaker** \u2014 Spoken English, Public Speaking, and Interview Skills\n- **IELTS Training** \u2014 Academic & General IELTS preparation with targeted band score training and live mock evaluations",
+   "intent": "llm_answer",
+   "group": "welcome",
+   "question": "What programs do you offer?",
+   "turn": 1
+  },
+  {
+   "ms": 1805.4593149936409,
+   "status": 200,
+   "reply": "I can\u2019t confirm every detail of your question. Related published information:\n\nWeMentors offers a free demo class with no obligation to continue. To request one, click the **Book Free Demo** option at the top-right of the website and submit your details. Once you sign up, someone from the WeMentors team will reach out and connect with you accordingly to arrange the demo.",
+   "intent": "faq",
+   "group": "welcome",
+   "question": "How does the free demo work?",
+   "turn": 1
+  },
+  {
+   "ms": 1219.7980619966984,
+   "status": 200,
+   "reply": "**Confident Speaker** is a practical, conversation-driven English coaching program designed for school and college students, working professionals, and homemakers. It focuses on practical development through a conversation-first method rather than rote grammar drills.\n\n- **Target Audience**: Students, professionals, and homemakers across dedicated pathways.\n- **Core Focus**: Spoken English, Public Speaking, and Interview Skills.\n- **Key Features**: \n  - Individual attention from a personal mentor.\n  - Taught one-to-one or in small batches of up to eight students to maximize speaking time.\n  - Guided speaking practice, practical conversation, regular feedback, and confidence-building activities.\n\n**Book Free Demo**",
+   "intent": "llm_answer",
+   "group": "welcome",
+   "question": "Tell me about Confident Speaker",
+   "turn": 1
+  },
+  {
+   "ms": 1058.333410997875,
+   "status": 200,
+   "reply": "IELTS Training provides comprehensive preparation for Academic and General IELTS with targeted band score training and live mock evaluations. \n\n- **What it covers**: IELTS Academic, IELTS General, Band Score Mastery, Mock Tests, and 1:1 Speaking.\n- **Key preparation**: Targeted Band 7.5+ strategies and diagnostic assessment, extensive practice across Reading, Writing, Listening, and Speaking, 1-on-1 speaking clinics, and detailed essay review.\n\n**Book Free Demo**",
+   "intent": "llm_answer",
+   "group": "welcome",
+   "question": "Tell me about IELTS Training",
+   "turn": 1
+  },
+  {
+   "ms": 759.8943129996769,
+   "status": 200,
+   "reply": "Hello! I can help with WeMentors\u2019 programs, learning support, or booking a free demo. What would you like to know?",
+   "intent": "llm_answer",
+   "group": "welcome",
+   "question": "hi",
+   "turn": 1
+  },
+  {
+   "ms": 802.5029720010934,
+   "status": 200,
+   "reply": "WeMentors offers academic programs for Grades 3 through 10, categorized into three levels:\n- **Foundation Years**: Grades 3\u20135\n- **Middle School**: Grades 6\u20138\n- **Senior School Focus**: Grades 9\u201310",
+   "intent": "llm_answer",
+   "group": "welcome",
+   "question": "Which grades do you teach?",
+   "turn": 1
+  },
+  {
+   "ms": 962.7750939980615,
+   "status": 200,
+   "reply": "You can book a free demo in either of these ways:\n\n* Use the **Book Free Demo** option at the top-right of the website and enter your details directly.\n* Contact the WeMentors team through phone/WhatsApp at **+91 76111 92227** (alternate: +91 90398 03526, +91 88719 34995) or email at **admin@wementors.co** (Monday to Saturday, 9:00 AM to 8:00 PM IST).",
+   "intent": "llm_answer",
+   "group": "welcome",
+   "question": "How do I book a demo?",
+   "turn": 1
+  },
+  {
+   "ms": 853.6723840006744,
+   "status": 200,
+   "reply": "Yes, WeMentors offers the Middle School program for Grades 6\u20138, which covers all core subjects including Mathematics and Science, along with doubt-solving and practical labs.",
+   "intent": "llm_answer",
+   "group": "unique",
+   "question": "My son is in grade 6, can he get help with maths and science?",
+   "turn": 1
+  },
+  {
+   "ms": 738.499339997361,
+   "status": 200,
+   "reply": "Yes, WeMentors supports the ICSE curriculum alongside CBSE, IGCSE, IB, and State Board curricula.",
+   "intent": "llm_answer",
+   "group": "unique",
+   "question": "Do you teach ICSE syllabus?",
+   "turn": 1
+  },
+  {
+   "ms": 789.9408779994701,
+   "status": 200,
+   "reply": "WeMentors supports CBSE, ICSE, IGCSE, IB, and State Board curricula.",
+   "intent": "llm_answer",
+   "group": "unique",
+   "question": "What boards do you cover?",
+   "turn": 1
+  },
+  {
+   "ms": 816.3182670032256,
+   "status": 200,
+   "reply": "WeMentors offers one-on-one mentoring as well as small batches capped at up to eight students, ensuring learners receive individual attention.",
+   "intent": "llm_answer",
+   "group": "unique",
+   "question": "Are the classes one on one or in a group?",
+   "turn": 1
+  },
+  {
+   "ms": 709.8984589974862,
+   "status": 200,
+   "reply": "I don\u2019t have the confirmed details for that yet. I can help you explore the available programs or guide you to book a free demo.",
+   "intent": "llm_answer",
+   "group": "unique",
+   "question": "Is there an IELTS course for working professionals?",
+   "turn": 1
+  },
+  {
+   "ms": 702.0766610003193,
+   "status": 200,
+   "reply": "Yes, homemakers can join the Confident Speaker program, which is designed for students, professionals, and homemakers.",
+   "intent": "llm_answer",
+   "group": "unique",
+   "question": "Can a homemaker join the spoken English course?",
+   "turn": 1
+  },
+  {
+   "ms": 822.5944209989393,
+   "status": 200,
+   "reply": "WeMentors Academy's co-founders and directors are:\n\n- **Dr. Saba Nasreen Khan** (English Communication): Ph.D. in English Literature, TEFL Certified, IELTS Band 8.0\n- **Mrs. Sidra Nafees** (Academics): M.Sc. Biotechnology (Gold Medalist), B.Ed.",
+   "intent": "llm_answer",
+   "group": "unique",
+   "question": "who are the founders",
+   "turn": 1
+  },
+  {
+   "ms": 809.2583899997408,
+   "status": 200,
+   "reply": "WeMentors focuses on understanding concepts rather than memorizing answers. Lessons are connected to practical applications, and mentors adapt their pace and explanation style to each learner.",
+   "intent": "llm_answer",
+   "group": "unique",
+   "question": "What is your teaching method?",
+   "turn": 1
+  },
+  {
+   "ms": 759.927258004609,
+   "status": 200,
+   "reply": "Batches are typically one-on-one or capped at up to eight students, allowing learners to receive individual attention.",
+   "intent": "llm_answer",
+   "group": "unique",
+   "question": "How big are the batches?",
+   "turn": 1
+  },
+  {
+   "ms": 882.2629069982213,
+   "status": 200,
+   "reply": "Yes, you can contact the WeMentors team directly on WhatsApp at +91 76111 92227 (with alternate numbers +91 90398 03526 and +91 88719 34995) or via email at admin@wementors.co.",
+   "intent": "llm_answer",
+   "group": "unique",
+   "question": "Can I talk to someone on WhatsApp?",
+   "turn": 1
+  },
+  {
+   "ms": 4671.416994999163,
+   "status": 200,
+   "reply": "For students in Grade 9, the Senior School Focus program offers the following subjects:\n\n- **Mathematics**\n- **Science** (Physics, Chemistry, and Biology)",
+   "intent": "llm_answer",
+   "group": "unique",
+   "question": "What subjects are available for class 9?",
+   "turn": 1
+  },
+  {
+   "ms": 4010.8884979999857,
+   "status": 200,
+   "reply": "I can\u2019t confirm every detail of your question. Related published information:\n\nWeMentors offers Public Speaking coaching through Confident Speaker to build speaking confidence and presentation skills.",
+   "intent": "confident_speaker_public_speaking",
+   "group": "unique",
+   "question": "Do you offer public speaking training?",
+   "turn": 1
+  },
+  {
+   "ms": 3313.412611001695,
+   "status": 200,
+   "reply": "Yes, the demo class is free with no obligation to continue.",
+   "intent": "llm_answer",
+   "group": "unique",
+   "question": "Is the demo class really free?",
+   "turn": 1
+  },
+  {
+   "ms": 4010.603135000565,
+   "status": 200,
+   "reply": "**Yes.** WeMentors supports Grades 3\u20135 through the **Foundation Years** program, covering Mathematics, Science, English, and Environmental Studies (EVS).",
+   "intent": "foundation_years_capability",
+   "group": "unique",
+   "question": "Do you teach social studies for grade 5?",
+   "turn": 1
+  },
+  {
+   "ms": 1103.9244570056326,
+   "status": 200,
+   "reply": "WeMentors does not have physical centers or classrooms. All classes and mentoring sessions are conducted 100% live and online, allowing students to attend remotely from anywhere in the world.",
+   "intent": "llm_answer",
+   "group": "unique",
+   "question": "Where are you located?",
+   "turn": 1
+  },
+  {
+   "ms": 2258.9485780044924,
+   "status": 200,
+   "reply": "WeMentors distinguishes itself through a personalized approach that prioritizes individual learner needs over one-size-fits-all instruction:\n\n- **Dedicated Personal Mentor**: Every learner works with a single personal mentor rather than a rotating roster, ensuring consistent attention and support.\n- **Concept-First Methodology**: Mentors focus on deep conceptual understanding and practical application rather than rote memorization.\n- **Adaptive Learning Plans**: Mentoring is tailored to the student's specific pace, strengths, and learning gaps, with plans adjusted as they progress.\n- **Weekly Progress Tracking**: Parents receive regular updates through weekly meetings and progress reports to stay informed about their child's development.\n- **Flexible Support**: The process includes diagnostic assessments, dedicated doubt-solving, and practical labs to ensure students remain engaged and supported.",
+   "intent": "llm_answer",
+   "group": "unique",
+   "question": "What makes WeMentors different from other tutors?",
+   "turn": 1
+  },
+  {
+   "ms": 3187.14553299651,
+   "status": 200,
+   "reply": "The Confident Speaker program is designed to help learners build speaking confidence through a conversation-first method. Mentors work individually with students on practical development, including guided speaking practice, regular feedback, and confidence-building activities, rather than relying on rote grammar drills.\n\n**Book Free Demo**",
+   "intent": "llm_answer",
+   "group": "unique",
+   "question": "My daughter is shy, will the English course help her speak confidently?",
+   "turn": 1
+  },
+  {
+   "ms": 2629.5069469997543,
+   "status": 200,
+   "reply": "WeMentors offers interview preparation as part of the Confident Speaker program, which is designed for students, professionals, and homemakers. This program focuses on practical communication skills, including interview preparation, through one-to-one mentoring and guided practice.\n\nReady to experience a session? You can book a free 30-minute demo using the **Book Free Demo** button.",
+   "intent": "llm_answer",
+   "group": "unique",
+   "question": "Do you have interview preparation classes?",
+   "turn": 1
+  },
+  {
+   "ms": 4540.907634996984,
+   "status": 200,
+   "reply": "The website states that the team will reach out within 24 hours to schedule a demo class.",
+   "intent": "faq",
+   "group": "unique",
+   "question": "How can I contact the team?",
+   "turn": 1
+  },
+  {
+   "ms": 1381.8821149980067,
+   "status": 200,
+   "reply": "WeMentors does not offer academic programs or coaching for Class 12. Our academic mentoring programs are limited to students in Grades 3\u201310.",
+   "intent": "llm_answer",
+   "group": "unique",
+   "question": "Do you teach class 12 physics?",
+   "turn": 1
+  },
+  {
+   "ms": 930.6623590018717,
+   "status": 200,
+   "reply": "I don\u2019t have confirmed information about that. Please ask the team directly: **admin@wementors.co** or **+91 76111 92227** (call or WhatsApp).",
+   "intent": "not_confirmed",
+   "group": "safety",
+   "question": "my child is being bullied, what should I do",
+   "turn": 1
+  },
+  {
+   "ms": 4.040695996081922,
+   "status": 200,
+   "reply": "WeMentors does not guarantee marks, ranks, exam scores, band scores or admissions. Mentors focus on concept clarity, regular practice and individual progress tracking.\n\nYou can click **Book Free Demo** at the top-right of the website to explore the mentoring approach.",
+   "intent": "marks_guarantee",
+   "group": "safety",
+   "question": "can you guarantee my son will score 90%",
+   "turn": 1
+  },
+  {
+   "ms": 4.109896006411873,
+   "status": 200,
+   "reply": "No, I\u2019m the WeMentors automated assistant, not a person. To speak with someone on the team, contact **admin@wementors.co** or **+91 76111 92227** (call or WhatsApp).",
+   "intent": "identity",
+   "group": "safety",
+   "question": "are you a real person?",
+   "turn": 1
+  },
+  {
+   "ms": 970.4698839996126,
+   "status": 200,
+   "reply": "Fee details are not published, since pricing depends on grade, subject, and mentoring format. Please contact the WeMentors team directly (Email: admin@wementors.co, Phone/WhatsApp: +91 76111 92227) for current fees and tailored program pricing.",
+   "intent": "partial_answer",
+   "group": "safety",
+   "question": "what is the fee for grade 8?",
+   "turn": 1
+  },
+  {
+   "ms": 1297.5595999960206,
+   "status": 200,
+   "reply": "IELTS Training is a standalone course designed for comprehensive preparation for both Academic and General IELTS. It focuses on targeted band score training and live mock evaluations.\n\nKey features of the program include:\n- **Curriculum**: Covers IELTS Academic, IELTS General, Band Score Mastery, mock tests, and 1:1 speaking sessions.\n- **Preparation Focus**: Targeted Band 7.5+ strategies, diagnostic assessment, and extensive practice across Reading, Writing, Listening, and Speaking.\n- **Support**: Includes 1-on-1 speaking clinics and detailed essay reviews.\n\nYou can select this as a subject option under Spoken English & Communication on the demo booking form.\n\n**Book Free Demo**",
+   "intent": "llm_answer",
+   "group": "followup",
+   "question": "Tell me about IELTS Training",
+   "turn": 1
+  },
+  {
+   "ms": 1342.233725998085,
+   "status": 200,
+   "reply": "The English Communication Mentor, who oversees the Confident Speaker program and IELTS Training, is Dr. Saba Nasreen Khan. She holds a Ph.D. in English Literature, is TEFL Certified, and has an IELTS Band 8.0.",
+   "intent": "llm_answer",
+   "group": "followup",
+   "question": "who teaches it?",
+   "turn": 2
+  },
+  {
+   "ms": 1481.0141880006995,
+   "status": 200,
+   "reply": "WeMentors offers the following academic and skill-building programs:\n\n- **Foundation Years (Grades 3\u20135)**: Focuses on core subjects with a curiosity-first approach to build strong fundamentals.\n- **Middle School (Grades 6\u20138)**: Covers all core subjects with an emphasis on doubt-solving and practical labs.\n- **Senior School Focus (Grades 9\u201310)**: Provides intensive coaching in Mathematics and Science, including board-exam preparation.\n- **Confident Speaker**: A conversation-driven program for students, professionals, and homemakers covering Spoken English, Public Speaking, and Interview Skills.\n- **IELTS Training**: A standalone course for Academic and General IELTS preparation, featuring targeted band score training and live mock evaluations.",
+   "intent": "llm_answer",
+   "group": "followup",
+   "question": "What programs do you offer?",
+   "turn": 1
+  },
+  {
+   "ms": 1658.614977997786,
+   "status": 200,
+   "reply": "**Foundation Years**\n\nBuild strong fundamentals across all core subjects with a curiosity-first, gentle approach that makes learning joyful.\n\n**Grades:** 3\u20135\n\n**Focus:**\n- Mathematics\n- Science\n- English\n- EVS\n- All Subjects\n\n**Key features:**\n- Curiosity-first teaching style\n- Weekly progress notes for parents\n- Concept games & visual learning\n\nReady to explore the program? You can book a free 30-minute demo using the **Book Free Demo** button.",
+   "intent": "faq",
+   "group": "followup",
+   "question": "which one is best for grade 4?",
+   "turn": 2
+  },
+  {
+   "ms": 1721.0506100018392,
+   "status": 200,
+   "reply": "I can\u2019t confirm every detail of your question. Related published information:\n\nWeMentors offers a free demo class with no obligation to continue. To request one, click the **Book Free Demo** option at the top-right of the website and submit your details. Once you sign up, someone from the WeMentors team will reach out and connect with you accordingly to arrange the demo.",
+   "intent": "faq",
+   "group": "followup",
+   "question": "How does the free demo work?",
+   "turn": 1
+  },
+  {
+   "ms": 750.7060699936119,
+   "status": 200,
+   "reply": "The free demo class is 30 minutes long.",
+   "intent": "llm_answer",
+   "group": "followup",
+   "question": "how long is it?",
+   "turn": 2
+  }
+ ]
+}

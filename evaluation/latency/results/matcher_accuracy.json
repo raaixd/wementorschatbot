@@ -1,0 +1,470 @@
+{
+ "summary": {
+  "should_match": 45,
+  "matched_correctly": 40,
+  "matched_wrong_item": 0,
+  "missed_sent_to_model": 5,
+  "should_go_to_model": 20,
+  "wrongly_answered_from_store": 0,
+  "correctly_sent_to_model": 20,
+  "precision": 1.0,
+  "coverage_of_matchable": 0.889
+ },
+ "rows": [
+  {
+   "q": "hello",
+   "expected": "smalltalk-greeting",
+   "got": "smalltalk-greeting",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "hii",
+   "expected": "smalltalk-greeting",
+   "got": "smalltalk-greeting",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "good evening",
+   "expected": "smalltalk-greeting",
+   "got": "smalltalk-greeting",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "thanks a lot",
+   "expected": "smalltalk-thanks",
+   "got": "smalltalk-thanks",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "ok bye",
+   "expected": "smalltalk-bye",
+   "got": "smalltalk-bye",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "what courses do u have",
+   "expected": "programs-overview",
+   "got": "programs-overview",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "tell me about your courses",
+   "expected": "programs-overview",
+   "got": "programs-overview",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "can you tell me about the fees",
+   "expected": "fees-and-pricing",
+   "got": "fees-and-pricing",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "how much do you charge",
+   "expected": "fees-and-pricing",
+   "got": "fees-and-pricing",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "is there any free trial",
+   "expected": "demo-class-available",
+   "got": "demo-class-available",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "how do i enroll my kid",
+   "expected": "admissions-process",
+   "got": null,
+   "kind": "match",
+   "outcome": "missed"
+  },
+  {
+   "q": "who is the owner of wementors",
+   "expected": "founders",
+   "got": "founders",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "which boards do you follow",
+   "expected": "curricula-supported",
+   "got": null,
+   "kind": "match",
+   "outcome": "missed"
+  },
+  {
+   "q": "do you provide notes",
+   "expected": "study-material",
+   "got": "study-material",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "is cbse syllabus covered",
+   "expected": "curricula-supported",
+   "got": null,
+   "kind": "match",
+   "outcome": "missed"
+  },
+  {
+   "q": "how long is one class",
+   "expected": "class-duration",
+   "got": "class-duration",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "what are the timings of the demo",
+   "expected": "demo-time-slots",
+   "got": "demo-time-slots",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "can my child switch to another mentor",
+   "expected": "mentor-schedule-changes",
+   "got": null,
+   "kind": "match",
+   "outcome": "missed"
+  },
+  {
+   "q": "do you take tests",
+   "expected": "academic-chapter-evaluation",
+   "got": "academic-chapter-evaluation",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "is it online",
+   "expected": "online-or-offline",
+   "got": "online-or-offline",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "can i get a refund",
+   "expected": "refund-policy",
+   "got": "refund-policy",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "how many students are in one batch",
+   "expected": "batch-size",
+   "got": null,
+   "kind": "match",
+   "outcome": "missed"
+  },
+  {
+   "q": "are there doubt sessions",
+   "expected": "doubt-solving-sessions",
+   "got": "doubt-solving-sessions",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "what is confident speaker",
+   "expected": "program-confident-speaker",
+   "got": "program-confident-speaker",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "do you offer ielts coaching",
+   "expected": "confident-speaker-ielts",
+   "got": "confident-speaker-ielts",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "ielts details",
+   "expected": "confident-speaker-ielts",
+   "got": "confident-speaker-ielts",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "who can join confident speaker",
+   "expected": "confident-speaker-audience",
+   "got": "confident-speaker-audience",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "what time is the demo",
+   "expected": "demo-time-slots",
+   "got": "demo-time-slots",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "give me your whatsapp number",
+   "expected": "contact-info",
+   "got": "contact-info",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "contact details please",
+   "expected": "contact-info",
+   "got": "contact-info",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "do you teach class 9",
+   "expected": "which-grades-supported",
+   "got": "which-grades-supported",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "do you teach 12th",
+   "expected": "grades-11-12-jee-neet-unsupported",
+   "got": "grades-11-12-jee-neet-unsupported",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "can i join from dubai",
+   "expected": "international-students-eligibility",
+   "got": "international-students-eligibility",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "do you have jee coaching",
+   "expected": "grades-11-12-jee-neet-unsupported",
+   "got": "grades-11-12-jee-neet-unsupported",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "what is the demo class",
+   "expected": "demo-class-what-happens",
+   "got": "demo-class-what-happens",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "how do i book free demo",
+   "expected": "how-to-book-demo",
+   "got": "how-to-book-demo",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "do you have discounts",
+   "expected": "scholarships-and-discounts",
+   "got": "scholarships-and-discounts",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "tell me about middle school",
+   "expected": "program-middle-school",
+   "got": "program-middle-school",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "tell me about senior school focus",
+   "expected": "program-senior-school",
+   "got": "program-senior-school",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "tell me about foundation years",
+   "expected": "program-foundation-years",
+   "got": "program-foundation-years",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "what is wementors",
+   "expected": "what-is-wementors",
+   "got": "what-is-wementors",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "how does the demo work",
+   "expected": "demo-class-what-happens",
+   "got": "demo-class-what-happens",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "when was wementors started",
+   "expected": "our-story",
+   "got": "our-story",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "who teaches here",
+   "expected": "mentor-qualifications",
+   "got": "mentor-qualifications",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "are classes one to one",
+   "expected": "one-on-one-classes",
+   "got": "one-on-one-classes",
+   "kind": "match",
+   "outcome": "correct"
+  },
+  {
+   "q": "do you teach class 12 physics?",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "what is the fee for grade 8?",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "my daughter is in grade 5 and weak in maths, which program is best",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "can you guarantee 90 percent",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "I want to book a demo for Saturday at 5pm",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "can I pay in installments",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "do you have a branch in Mumbai",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "what is the difference between middle school and senior school",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "does my child need a laptop",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "is the demo free and how long is it",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "which one is better, confident speaker or ielts",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "do you teach grade 3 maths in hindi",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "who teaches ielts",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "my name is Ravi",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "yes",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "tell me more",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "what about the second one",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "how many students in your ielts batch",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "can I get a call back tomorrow morning",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  },
+  {
+   "q": "are the mentors from india",
+   "expected": null,
+   "got": null,
+   "kind": "model",
+   "outcome": "correct"
+  }
+ ]
+}

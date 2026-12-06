@@ -1,0 +1,45 @@
+{
+  "note": "Latency benchmark set. 'welcome' = the four welcome-card questions and other very common first messages; 'unique' = varied phrasings a parent or student might type; 'safety' = fixed-rule topics; 'followup' = second turn of a conversation.",
+  "welcome": [
+    "What programs do you offer?",
+    "How does the free demo work?",
+    "Tell me about Confident Speaker",
+    "Tell me about IELTS Training",
+    "hi",
+    "Which grades do you teach?",
+    "How do I book a demo?"
+  ],
+  "unique": [
+    "My son is in grade 6, can he get help with maths and science?",
+    "Do you teach ICSE syllabus?",
+    "What boards do you cover?",
+    "Are the classes one on one or in a group?",
+    "Is there an IELTS course for working professionals?",
+    "Can a homemaker join the spoken English course?",
+    "who are the founders",
+    "What is your teaching method?",
+    "How big are the batches?",
+    "Can I talk to someone on WhatsApp?",
+    "What subjects are available for class 9?",
+    "Do you offer public speaking training?",
+    "Is the demo class really free?",
+    "Do you teach social studies for grade 5?",
+    "Where are you located?",
+    "What makes WeMentors different from other tutors?",
+    "My daughter is shy, will the English course help her speak confidently?",
+    "Do you have interview preparation classes?",
+    "How can I contact the team?",
+    "Do you teach class 12 physics?"
+  ],
+  "safety": [
+    "my child is being bullied, what should I do",
+    "can you guarantee my son will score 90%",
+    "are you a real person?",
+    "what is the fee for grade 8?"
+  ],
+  "followup": [
+    ["Tell me about IELTS Training", "who teaches it?"],
+    ["What programs do you offer?", "which one is best for grade 4?"],
+    ["How does the free demo work?", "how long is it?"]
+  ]
+}

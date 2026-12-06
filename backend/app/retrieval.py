@@ -878,6 +878,14 @@ class Retriever:
         if self._embedding_client is None:
             return lexical_results[:top_k]
 
+        # The model just failed or timed out for this request. Do not spend up to
+        # EMBEDDING_API_TIMEOUT more seconds on a second network call to the same
+        # provider; answer from the local keyword search.
+        from . import llm
+
+        if llm.model_is_off():
+            return lexical_results[:top_k]
+
         query_vec = self._embedding_client.embed_query(query)
         if not query_vec:
             # Embedding failure (timeout / 429 / offline): fall back safely to lexical

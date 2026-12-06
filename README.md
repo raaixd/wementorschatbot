@@ -25,7 +25,9 @@ The chat assistant on the [WeMentors](https://wementors.vercel.app) website. It 
 flowchart TD
     Q[Visitor message] --> R{Fixed rule applies?}
     R -- yes --> F[Fixed reply]
-    R -- no --> M{Model available?}
+    R -- no --> P{Matches a pre-written answer<br/>or a recent first answer?}
+    P -- yes --> A
+    P -- no --> M{Model available?}
     M -- yes --> L[Model reads the whole knowledge base<br/>and recent conversation]
     L --> V{Reply passes filters?}
     V -- yes --> A[Answer, or 'not confirmed']
@@ -34,6 +36,19 @@ flowchart TD
 ```
 
 The default, `ANSWER_MODE=full_kb`, sends the whole knowledge base (about 4,500 tokens) with each model call. `ANSWER_MODE=routed` instead uses keyword routing and retrieval to choose what the model sees. The routed engine is also the backup, and it does not call the model a second time after a failure.
+
+### Speed: pre-written answers
+
+Asking the model takes 0.7 to 4 seconds. Common questions are therefore answered from text written ahead of time with the same model, prompt and filters ([`knowledge/fast_answers.json`](knowledge/fast_answers.json), made by `scripts/generate_fast_answers.py`). A message uses one only when nearly every meaningful word in it is explained by a single stored phrasing of that question ([`backend/app/fastpath.py`](backend/app/fastpath.py)); different grade numbers, extra details, two questions at once and bare follow-ups such as "tell me more" go to the model. The model's answer to a first message is also remembered in memory, so the same question asked again is instant. If the first model has not answered within 1.6 seconds, the next model is asked too and the first answer wins; the whole call is still capped at 4 seconds, and after a model failure the backup search makes no second network call.
+
+Measured on a local server with the real model, every question asked for the first time (`evaluation/latency/benchmark.py`):
+
+| Question set | Mean before | Mean after | Median before | Median after | Answered in under 0.1 s |
+|---|---:|---:|---:|---:|---:|
+| 37 mixed questions | 1,418 ms | 436 ms | 934 ms | 9 ms | 20 of 37 |
+| 65 fresh questions, written after the matcher | 1,223 ms | 337 ms | 960 ms | 6 ms | 42 of 65 |
+
+Questions that need the model (specific, personal or multi-part) take about as long as before, so the mean falls less than the median. On the 65 fresh questions, 40 of 45 that should match a stored answer did, none matched the wrong one, and all 20 that should go to the model did (`evaluation/latency/matcher_accuracy.py`). Limits: the questions were written and labelled by the developers, not by real visitors, and the matcher was adjusted once after seeing its first misses on that set (filler words such as "have" and "offer" are ignored). Set `FAST_ANSWERS_ENABLED=false` to turn all of this off.
 
 ### Why the whole knowledge base
 
@@ -72,6 +87,8 @@ Settings are read from `backend/.env`. See [`.env.example`](backend/.env.example
 | `GEMINI_API_KEY` | empty | Enables Gemini. Groq and Anthropic keys also work |
 | `ANSWER_MODE` | `full_kb` | `full_kb` or `routed` |
 | `HYBRID_RETRIEVAL_ENABLED` | `false` | Adds embedding search to the routed engine |
+| `FAST_ANSWERS_ENABLED` | `true` | Use pre-written and recent answers before calling the model |
+| `LLM_HEDGE_AFTER_SECONDS` | `1.6` | Ask the next model too if the first is this slow; `0` turns it off |
 | `RATE_LIMIT_MAX_REQUESTS` | `20` | Requests per client per window |
 | `ADMIN_API_KEY` | empty | Enables `/admin/analytics` |
 
@@ -98,7 +115,8 @@ Tests without a real model do not show how one behaves. Before changing prompts 
 
 1. Edit [`knowledge/wementors_kb.json`](knowledge/wementors_kb.json).
 2. Regenerate the embeddings with `python scripts/generate_kb_embeddings.py` (needs `GEMINI_API_KEY` in the environment).
-3. Run the tests.
+3. Regenerate the pre-written answers with `python scripts/generate_fast_answers.py` and read every changed answer in `knowledge/fast_answers.json`; visitors see them as written. A test fails until this is done, so a stored answer never outlives the facts it came from.
+4. Run the tests.
 
 Facts still waiting on the team are listed in [Open Questions](docs/OPEN_QUESTIONS.md).
 

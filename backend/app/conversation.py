@@ -20,7 +20,7 @@ import re
 from dataclasses import dataclass
 from typing import List, Optional
 
-from . import config, database, leads, llm, personality
+from . import config, database, fastpath, leads, llm, personality
 from .knowledge import KBEntry
 from .policy import policy_reply, without_declined_clause
 from .presentation import grade_fallback, hide_internal_terms, need_fallback, stated_grade, use_current_program_name
@@ -1488,6 +1488,39 @@ class ConversationEngine:
         self.entries = entries
         self.entries_by_id = {e.id: e for e in entries}
         self.retriever = Retriever(entries)
+        self._fast_bank: Optional[fastpath.FastAnswerBank] = None
+        self._fast_bank_loaded = False
+        self._recent_answers = fastpath.RecentAnswers()
+
+    def warm_up(self) -> None:
+        """Load the stored answers now, so the first visitor does not wait for it."""
+        if config.FAST_ANSWERS_ENABLED and not self._fast_bank_loaded:
+            self._fast_bank = fastpath.load_bank(self.entries)
+            self._fast_bank_loaded = True
+
+    def fast_answer_count(self) -> int:
+        """How many pre-written answers are loaded (0 when the fast path is off or the file is stale)."""
+        self.warm_up()
+        return len(self._fast_bank.answers) if self._fast_bank is not None else 0
+
+    def _fast_answer(self, message: str, history: list) -> Optional[str]:
+        """A stored answer for `message`, or None when the model must answer."""
+        if not config.FAST_ANSWERS_ENABLED:
+            return None
+        if not self._fast_bank_loaded:
+            self._fast_bank = fastpath.load_bank(self.entries)
+            self._fast_bank_loaded = True
+        if self._fast_bank is not None:
+            hit = self._fast_bank.lookup(message)
+            if hit:
+                llm.record_fast_answer("stored")
+                return hit[1]
+        if not history:
+            cached = self._recent_answers.get(message)
+            if cached:
+                llm.record_fast_answer("recent")
+                return cached
+        return None
 
     def _get_current_subject(self, session_id: Optional[str]) -> Optional[str]:
         """Infer the subject of the ongoing conversation from database memory and recent turns."""
@@ -3702,9 +3735,13 @@ class ConversationEngine:
             history = self._recent_turns(session_id)
             if history and history[-1]["role"] == "user" and history[-1]["content"].strip() == message:
                 history = history[:-1]  # the current message is added by build_messages
-            answer = llm.generate_answer(message, [ScoredEntry(e, 1.0) for e in self.entries], history)
+            answer = self._fast_answer(message, history)
             if answer is None:
-                return None
+                answer = llm.generate_answer(message, [ScoredEntry(e, 1.0) for e in self.entries], history)
+                if answer is None:
+                    return None
+                if config.FAST_ANSWERS_ENABLED and not history:
+                    self._recent_answers.put(message, answer)
             if answer == llm.NOT_CONFIRMED_REPLY:
                 answer = self._unanswered(message)
                 intent = "not_confirmed" if answer == llm.NOT_CONFIRMED_REPLY else "partial_answer"

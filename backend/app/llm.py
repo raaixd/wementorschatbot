@@ -29,6 +29,7 @@ import logging
 import re
 import time
 from abc import ABC, abstractmethod
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import contextmanager
 from contextvars import ContextVar
 from functools import lru_cache
@@ -382,15 +383,15 @@ class GeminiProvider(LLMProvider):
         self._model = model
         self.last_model_used: Optional[str] = None
 
-    def generate(self, system_prompt: str, messages: Sequence[Dict[str, str]]) -> Optional[str]:
+    def _candidate_models(self) -> List[str]:
         # Production routing order across verified capacity tiers:
-        # Default production cascade: 3.5-flash-lite -> 3.1-flash-lite -> 3.1-flash-lite-preview
+        # 3.5-flash-lite -> 3.1-flash-lite -> 3.1-flash-lite-preview
         production_candidates = [
             "gemini-3.5-flash-lite",
             "gemini-3.1-flash-lite",
             "gemini-3.1-flash-lite-preview",
         ]
-        candidate_models = []
+        candidate_models: List[str] = []
         if self._model:
             candidate_models.append(self._model)
             for m in production_candidates:
@@ -403,76 +404,126 @@ class GeminiProvider(LLMProvider):
         # Bypass models currently in cooldown to prevent latency penalties;
         # if all models are in cooldown, attempt them anyway as a fail-open measure.
         active_candidates = [m for m in candidate_models if now >= self._model_cooldowns.get(m, 0.0)]
-        if not active_candidates:
-            active_candidates = candidate_models
+        return active_candidates or candidate_models
 
-        last_error = None
-        for m in active_candidates:
-            try:
-                response = self._client.chat.completions.create(
-                    model=m,
-                    max_tokens=config.LLM_MAX_TOKENS,
-                    temperature=config.LLM_TEMPERATURE,
-                    messages=[{"role": "system", "content": system_prompt}, *messages],
-                )
-                if not response.choices:
-                    continue
-                content = (response.choices[0].message.content or "").strip()
-                if content:
-                    self._model_cooldowns.pop(m, None)
-                    self.last_model_used = m
-                    return content
-            except Exception as exc:
-                last_error = exc
-                err_str = str(exc).lower()
+    def _call_model(self, model: str, system_prompt: str, messages: Sequence[Dict[str, str]]) -> str:
+        """One model call. Returns the text ('' if the model said nothing)."""
+        response = self._client.chat.completions.create(
+            model=model,
+            max_tokens=config.LLM_MAX_TOKENS,
+            temperature=config.LLM_TEMPERATURE,
+            messages=[{"role": "system", "content": system_prompt}, *messages],
+        )
+        if not response.choices:
+            return ""
+        return (response.choices[0].message.content or "").strip()
 
-                # Detect daily quota exhaustion vs transient rate limit
-                # Google API indicates daily quota exhaustion via 'requestsperday', 'perday', or 'perprojectpermodel'
-                # in the QuotaFailure RPC violation / error details.
-                is_daily_quota = any(
-                    marker in err_str
-                    for marker in ("requestsperday", "perday", "perprojectpermodel", "generaterequestsperday")
-                )
-                is_transient_rate_limit = any(
-                    marker in err_str for marker in ("rate_limit", "429", "quota", "resource_exhausted")
-                )
+    def _note_failure(self, m: str, exc: Exception) -> bool:
+        """Start a cooldown for a model that is rate limited or down. Returns
+        True when another model is worth trying, False for any other error."""
+        err_str = str(exc).lower()
 
-                if is_daily_quota:
-                    cooldown = self._DAILY_QUOTA_COOLDOWN_SECONDS
-                    self._model_cooldowns[m] = time.time() + cooldown
-                    logger.warning(
-                        "Gemini model %s daily RequestsPerDay quota exhausted (cooling down for %ds); falling back to alternative model",
-                        m,
-                        int(cooldown),
-                    )
-                    continue
+        # Detect daily quota exhaustion vs transient rate limit
+        # Google API indicates daily quota exhaustion via 'requestsperday', 'perday', or 'perprojectpermodel'
+        # in the QuotaFailure RPC violation / error details.
+        is_daily_quota = any(
+            marker in err_str for marker in ("requestsperday", "perday", "perprojectpermodel", "generaterequestsperday")
+        )
+        is_transient_rate_limit = any(
+            marker in err_str for marker in ("rate_limit", "429", "quota", "resource_exhausted")
+        )
 
-                if is_transient_rate_limit:
-                    cooldown = self._TRANSIENT_COOLDOWN_SECONDS
-                    self._model_cooldowns[m] = time.time() + cooldown
-                    logger.warning(
-                        "Gemini model %s transient rate-limited (cooling down for %ds); falling back to alternative model",
-                        m,
-                        int(cooldown),
-                    )
-                    continue
+        if is_daily_quota:
+            cooldown = self._DAILY_QUOTA_COOLDOWN_SECONDS
+            self._model_cooldowns[m] = time.time() + cooldown
+            logger.warning(
+                "Gemini model %s daily RequestsPerDay quota exhausted (cooling down for %ds); falling back to alternative model",
+                m,
+                int(cooldown),
+            )
+            return True
 
-                if any(marker in err_str for marker in ("not_found", "404", "503", "unavailable", "decommissioned")):
-                    cooldown = self._UNAVAILABLE_COOLDOWN_SECONDS
-                    self._model_cooldowns[m] = time.time() + cooldown
-                    logger.warning(
-                        "Gemini model %s unavailable (%s); cooling down for %ds; falling back to alternative model",
-                        m,
-                        type(exc).__name__,
-                        int(cooldown),
-                    )
-                    continue
+        if is_transient_rate_limit:
+            cooldown = self._TRANSIENT_COOLDOWN_SECONDS
+            self._model_cooldowns[m] = time.time() + cooldown
+            logger.warning(
+                "Gemini model %s transient rate-limited (cooling down for %ds); falling back to alternative model",
+                m,
+                int(cooldown),
+            )
+            return True
 
-                raise
+        if any(marker in err_str for marker in ("not_found", "404", "503", "unavailable", "decommissioned")):
+            cooldown = self._UNAVAILABLE_COOLDOWN_SECONDS
+            self._model_cooldowns[m] = time.time() + cooldown
+            logger.warning(
+                "Gemini model %s unavailable (%s); cooling down for %ds; falling back to alternative model",
+                m,
+                type(exc).__name__,
+                int(cooldown),
+            )
+            return True
 
-        if last_error:
-            raise last_error
-        return None
+        return False
+
+    def generate(self, system_prompt: str, messages: Sequence[Dict[str, str]]) -> Optional[str]:
+        """Ask the first available model; if it has not answered within
+        LLM_HEDGE_AFTER_SECONDS, ask the next one as well and use whichever
+        answers first. A model that fails outright is replaced at once. The
+        whole call is bounded by LLM_TIMEOUT_SECONDS, as before."""
+        candidates = self._candidate_models()
+        hedge_after = config.LLM_HEDGE_AFTER_SECONDS
+        budget = float(config.LLM_TIMEOUT_SECONDS)
+        started = time.monotonic()
+
+        pool = ThreadPoolExecutor(max_workers=len(candidates), thread_name_prefix="gemini")
+        pending: Dict[Any, str] = {}
+        next_index = 0
+        last_error: Optional[Exception] = None
+        hard_error: Optional[Exception] = None
+
+        def launch() -> None:
+            nonlocal next_index
+            m = candidates[next_index]
+            next_index += 1
+            pending[pool.submit(self._call_model, m, system_prompt, messages)] = m
+
+        try:
+            launch()
+            while pending:
+                remaining = budget - (time.monotonic() - started)
+                if remaining <= 0:
+                    raise TimeoutError("model call exceeded %.1fs" % budget)
+                can_hedge = hedge_after > 0 and next_index < len(candidates)
+                wait_for = min(hedge_after, remaining) if can_hedge else remaining
+                done, _ = wait(list(pending), timeout=wait_for, return_when=FIRST_COMPLETED)
+                if not done:
+                    if can_hedge:
+                        launch()
+                        continue
+                    raise TimeoutError("model call exceeded %.1fs" % budget)
+                for fut in done:
+                    m = pending.pop(fut)
+                    try:
+                        content = fut.result()
+                    except Exception as exc:  # noqa: BLE001
+                        last_error = exc
+                        if not self._note_failure(m, exc):
+                            hard_error = exc
+                        continue
+                    if content:
+                        self._model_cooldowns.pop(m, None)
+                        self.last_model_used = m
+                        return content
+                if not pending and next_index < len(candidates):
+                    launch()  # everything in flight failed: try the next model now
+            if hard_error is not None:
+                raise hard_error
+            if last_error is not None:
+                raise last_error
+            return None
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
 
 
 class GroqProvider(LLMProvider):
@@ -608,6 +659,12 @@ def get_last_generation_meta() -> Dict[str, Any]:
     return dict(_last_meta)
 
 
+def record_fast_answer(source: str) -> None:
+    """Note that the reply came from a stored answer, not the model."""
+    global _last_meta
+    _last_meta = {"provider": source, "fallback_used": False, "llm_ms": 0.0, "validation_result": "stored"}
+
+
 def set_provider_for_testing(provider: Optional[LLMProvider]) -> None:
     """Install a provider (or None to clear) without going through config."""
     global _provider, _provider_load_attempted, _fallback_provider, _fallback_load_attempted
@@ -687,6 +744,11 @@ def reset_provider_cache() -> None:
 
 
 _model_off: ContextVar[bool] = ContextVar("model_off", default=False)
+
+
+def model_is_off() -> bool:
+    """True while handling a request whose model call already failed."""
+    return _model_off.get()
 
 
 @contextmanager

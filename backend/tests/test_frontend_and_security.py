@@ -285,3 +285,17 @@ if failures:
     sys.exit(1)
 else:
     print("All checks passed.")
+
+
+def test_the_chat_opens_even_when_the_browser_blocks_session_storage():
+    """A blocked sessionStorage throws; touching it at startup used to stop the
+    whole chat script, so the button did nothing."""
+    page = (pathlib.Path(__file__).resolve().parents[2] / "index.html").read_text(encoding="utf-8")
+    start = page.index("/* ---------------- WeMentors chatbot ---------------- */")
+    chat = page[start:]
+    uses = [m.start() for m in re.finditer(r"sessionStorage\.", chat)]
+    helper = chat.index("const chatStore")
+    helper_end = chat.index("})();", helper)
+    assert uses and all(helper < u < helper_end for u in uses), "sessionStorage used outside the guarded helper"
+    for use in uses:
+        assert "try" in chat[max(helper, use - 80) : use]

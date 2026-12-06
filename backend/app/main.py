@@ -74,6 +74,7 @@ def _ensure_engine() -> Optional[ConversationEngine]:
         try:
             entries = load_entries()
             _engine = ConversationEngine(entries)
+            _engine.warm_up()
             logger.info("Knowledge base loaded: %d entries", len(entries))
         except KnowledgeBaseError as exc:
             _kb_load_error = str(exc)
@@ -280,6 +281,7 @@ def health_check() -> Dict[str, object]:
         "llm_api_key_present": api_key_present,
         "llm_model": model_name,
         "response_mode": "ai" if is_llm_active else "deterministic_knowledge_base",
+        "fast_answers_loaded": engine.fast_answer_count() if engine else 0,
     }
     if config.LLM_PROVIDER_CONFIG_ERROR:
         payload["llm_config_warning"] = config.LLM_PROVIDER_CONFIG_ERROR

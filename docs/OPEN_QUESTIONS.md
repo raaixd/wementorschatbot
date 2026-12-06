@@ -35,4 +35,7 @@ Facts only the WeMentors team can supply. Until they are answered, the bot says 
 
 1. Edit `knowledge/wementors_kb.json`.
 2. Regenerate embeddings: `python scripts/generate_kb_embeddings.py` (needs `GEMINI_API_KEY` in the environment).
-3. Run `pytest`.
+3. Regenerate the pre-written answers: `python scripts/generate_fast_answers.py`, then read the changed answers.
+4. Run `pytest`.
+
+The "Which curricula are supported?" answer is not pre-written (see `EXCLUDED_ENTRY_IDS` in `backend/app/fastpath.py`) until question 2 above is settled.
