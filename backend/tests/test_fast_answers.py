@@ -381,3 +381,15 @@ def test_after_a_model_failure_the_backup_search_makes_no_network_call(monkeypat
     with llm.model_disabled():
         retriever.search(query)
     assert Counting.calls == 1  # model already failed: no second network call
+
+
+def test_health_reports_how_many_stored_answers_loaded(monkeypatch):
+    from app import main
+    from fastapi.testclient import TestClient
+
+    monkeypatch.setattr(config, "FAST_ANSWERS_ENABLED", True)
+    monkeypatch.setattr(main, "_engine", None)
+    monkeypatch.setattr(main, "_kb_load_error", None)
+    with TestClient(main.app) as client:
+        body = client.get("/health").json()
+    assert body["fast_answers_loaded"] >= 50

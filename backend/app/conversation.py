@@ -1498,6 +1498,11 @@ class ConversationEngine:
             self._fast_bank = fastpath.load_bank(self.entries)
             self._fast_bank_loaded = True
 
+    def fast_answer_count(self) -> int:
+        """How many pre-written answers are loaded (0 when the fast path is off or the file is stale)."""
+        self.warm_up()
+        return len(self._fast_bank.answers) if self._fast_bank is not None else 0
+
     def _fast_answer(self, message: str, history: list) -> Optional[str]:
         """A stored answer for `message`, or None when the model must answer."""
         if not config.FAST_ANSWERS_ENABLED:
