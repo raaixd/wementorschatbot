@@ -388,20 +388,21 @@ check(
     "traceback" not in r17_empty.reply.lower() and "gsk_" not in r17_empty.reply,
 )
 
-# --- 18. Performance: Deterministic intents bypass LLM and return in < 5ms ---
+# --- 18. Performance: Deterministic intents bypass the model (a model call takes
+# hundreds of ms; the limit leaves room for slow shared CI machines) ---
 print("\n--- 18. Performance: Deterministic intents ---")
 sid18 = f"scen-18-{uuid.uuid4()}"
 database.ensure_session(sid18)
 start_t = time.perf_counter()
 r18_cap = engine.handle_message(sid18, "What can u help me with?")
 elapsed_ms = (time.perf_counter() - start_t) * 1000
-check("Deterministic capability response executed in < 15ms", elapsed_ms < 15.0, f"{elapsed_ms:.2f}ms")
+check("Deterministic capability response executed in < 100ms", elapsed_ms < 100.0, f"{elapsed_ms:.2f}ms")
 check("Deterministic matched correct intent", r18_cap.intent == "capability", f"intent={r18_cap.intent}")
 
 start_t = time.perf_counter()
 r18_book = engine.handle_message(sid18, "How do I book a demo?")
 elapsed_ms = (time.perf_counter() - start_t) * 1000
-check("Deterministic demo booking response executed in < 15ms", elapsed_ms < 15.0, f"{elapsed_ms:.2f}ms")
+check("Deterministic demo booking response executed in < 100ms", elapsed_ms < 100.0, f"{elapsed_ms:.2f}ms")
 
 print("\n" + "=" * 75)
 if failures:
