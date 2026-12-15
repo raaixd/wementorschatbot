@@ -1,0 +1,9 @@
+# Not needed to serve the chat: keeps the deployed function small.
+.github/
+backend/tests/
+docs/
+evaluation/
+scripts/
+*.md
+pytest.ini
+ruff.toml

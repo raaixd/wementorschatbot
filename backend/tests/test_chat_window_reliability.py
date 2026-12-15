@@ -103,3 +103,10 @@ def test_form_borders_and_placeholder_text_are_readable():
     placeholder = re.search(r"#chatbotInput::placeholder\{color:#([0-9a-f]{6})\}", STYLES).group(1)
     assert ratio(border) >= 3.0
     assert ratio(placeholder) >= 4.5
+
+
+def test_a_reply_replaces_the_typing_note_without_waiting():
+    handle = _function("handleUserMessage")
+    success = handle[: handle.index("} catch (error)")]
+    assert "removeTypingNow(typing);" in success
+    assert "await removeTypingSmoothly" not in success

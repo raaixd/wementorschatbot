@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import logging
 import re
+import threading
 import time
 from abc import ABC, abstractmethod
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -406,6 +407,15 @@ class GeminiProvider(LLMProvider):
         active_candidates = [m for m in candidate_models if now >= self._model_cooldowns.get(m, 0.0)]
         return active_candidates or candidate_models
 
+    def preconnect(self) -> None:
+        """Open the connection to Google now (DNS and TLS take a few hundred
+        milliseconds), so the first visitor's question does not pay for it.
+        Listing models is free and generates nothing; failures are ignored."""
+        try:
+            self._client.models.list()
+        except Exception as exc:  # noqa: BLE001 - best effort only
+            logger.info("Gemini preconnect skipped (%s)", type(exc).__name__)
+
     def _call_model(self, model: str, system_prompt: str, messages: Sequence[Dict[str, str]]) -> str:
         """One model call. Returns the text ('' if the model said nothing)."""
         response = self._client.chat.completions.create(
@@ -716,6 +726,14 @@ def get_active_provider() -> LLMProvider:
 
     logger.info("LLM provider active: %s", _provider.name)
     return _provider
+
+
+def warm_up() -> None:
+    """Build the model client and open its connection in the background."""
+    provider = get_active_provider()
+    preconnect = getattr(provider, "preconnect", None)
+    if callable(preconnect):
+        threading.Thread(target=preconnect, name="llm-preconnect", daemon=True).start()
 
 
 def get_fallback_provider() -> LLMProvider:
