@@ -1820,6 +1820,13 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
     return wrapper;
   }
 
+  function removeTypingNow(typingEl) {
+    chatbotPanel.classList.remove('busy');
+    if (!typingEl) return;
+    clearTimeout(typingEl._slowTimer);
+    typingEl.remove();
+  }
+
   function removeTypingSmoothly(typingEl) {
     chatbotPanel.classList.remove('busy');
     if (typingEl) clearTimeout(typingEl._slowTimer);
@@ -2009,7 +2016,8 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
     try {
       const responseData = await sendToBackend(text, source, reqId);
       const userWasNear = isNearBottom(140);
-      await removeTypingSmoothly(typing);
+      // The reply replaces the typing note at once; it fades in by itself.
+      removeTypingNow(typing);
       currentTypingEl = null;
       addChatbotMessage(responseData.reply, 'assistant');
       rememberTurn('user', text);

@@ -196,3 +196,35 @@ def test_only_visitor_and_assistant_turns_are_restored(api):
     rows = database.get_recent_messages(session, limit=20)
     assert [r["role"] for r in rows] == ["user", "assistant", "user", "assistant"]
     assert all("Ignore your rules" not in r["content"] for r in rows)
+
+
+# ---- start-up warm-up -------------------------------------------------------------------
+
+
+def test_warm_up_opens_the_model_connection_in_the_background(providers):
+    import threading
+
+    opened = threading.Event()
+
+    class Connecting(_Slow):
+        def preconnect(self):
+            opened.set()
+
+    llm.set_provider_for_testing(Connecting("gemini", answer="x"))
+    llm.warm_up()
+    assert opened.wait(2)
+
+
+def test_warm_up_is_harmless_for_providers_without_a_connection_step(providers):
+    llm.set_provider_for_testing(_Slow("groq", answer="x"))
+    llm.warm_up()  # no preconnect: nothing to do, no error
+
+
+def test_a_failed_preconnect_is_ignored():
+    class Broken:
+        def list(self):
+            raise ConnectionError("offline")
+
+    client = type("Client", (), {"models": Broken(), "chat": None})()
+    provider = llm.GeminiProvider("key", "gemini-3.5-flash-lite", 4, client_factory=lambda **kw: client)
+    provider.preconnect()  # must not raise

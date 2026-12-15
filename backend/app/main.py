@@ -75,6 +75,7 @@ def _ensure_engine() -> Optional[ConversationEngine]:
             entries = load_entries()
             _engine = ConversationEngine(entries)
             _engine.warm_up()
+            llm.warm_up()
             logger.info("Knowledge base loaded: %d entries", len(entries))
         except KnowledgeBaseError as exc:
             _kb_load_error = str(exc)
