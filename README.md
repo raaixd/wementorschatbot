@@ -8,7 +8,7 @@ The chat assistant on the [WeMentors](https://wementors.vercel.app) website. It 
 
 **[Live site](https://wementors.vercel.app)**
 
-![The chat window: welcome screen and a reply with contact buttons](docs/images/chat.png)
+![The chat window: a reply with the demo and contact buttons](docs/images/chat.png)
 
 ## Features
 
