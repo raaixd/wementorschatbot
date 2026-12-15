@@ -473,7 +473,12 @@ body:has(#modalOverlay.open) #chatbotToggle,body:has(#modalOverlay.open) .chatbo
 .chatbot-suggestion:hover{background:var(--chat-tint)}
 .chatbot-suggestion:focus-visible{outline:2px solid var(--chat-purple);outline-offset:1px}
 
-#chatbotForm{display:flex;gap:8px;padding:8px 14px 14px;padding-bottom:max(14px,env(safe-area-inset-bottom));background:#fff;flex-shrink:0}
+#chatbotForm{display:flex;gap:8px;padding:8px 14px 6px;background:#fff;flex-shrink:0}
+/* A way out to a real person, always in view */
+.chatbot-human{margin:0;padding:0 14px 10px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:#fff;text-align:center;font-size:.74rem;color:var(--chat-muted);flex-shrink:0}
+.chatbot-human a{color:var(--chat-violet);font-weight:600;text-decoration:underline;text-decoration-color:rgba(91,63,255,.3);text-underline-offset:2px}
+.chatbot-human a:hover{text-decoration-color:currentColor}
+.chatbot-human a:focus-visible{outline:2px solid var(--chat-purple);outline-offset:2px;border-radius:3px}
 #chatbotInputLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #chatbotInput{min-width:0;flex:1;height:46px;padding:0 18px;border:1px solid var(--chat-field);border-radius:999px;font-family:inherit;font-size:.9rem;color:var(--chat-ink);background:#fbfaff}
 #chatbotInput::placeholder{color:#757083}
@@ -1073,6 +1078,7 @@ body:has(#modalOverlay.open) #chatbotToggle,body:has(#modalOverlay.open) .chatbo
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
     </button>
   </form>
+  <p class="chatbot-human">Prefer a person? <a id="chatbotHuman" href="https://wa.me/917611192227" target="_blank" rel="noopener noreferrer">WhatsApp the team</a></p>
 </div>
 
 
@@ -1627,6 +1633,34 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
     whatsappText: "Hi WeMentors Academy, I'd like to know more about your programs."
   };
 
+  // The visitor's latest question, so the team sees what they asked without
+  // the visitor typing it again.
+  let lastQuestion = '';
+
+  function whatsappHref() {
+    const q = lastQuestion.replace(/\s+/g, ' ').trim();
+    const text = q
+      ? `Hi WeMentors Academy, I was asking your website assistant: "${q.length > 300 ? q.slice(0, 297) + '...' : q}" Could someone from the team help?`
+      : CONTACT.whatsappText;
+    return `https://wa.me/${CONTACT.phone.slice(1)}?text=${encodeURIComponent(text)}`;
+  }
+
+  // Greeting that fits the part of the site the visitor is reading.
+  const GREETING_BY_VIEW = {
+    courses: "I'm the WeMentors Assistant, an automated helper. Looking at our courses? Ask about any program, grade or subject.",
+    about: "I'm the WeMentors Assistant, an automated helper. Ask me how classes work, or about any of our programs.",
+    contact: "I'm the WeMentors Assistant, an automated helper. I can answer most questions right away, or help you reach the team."
+  };
+  const DEFAULT_GREETING = "I'm the WeMentors Assistant, an automated helper. What would you like to know?";
+
+  function fitGreetingToPage() {
+    if (!document.getElementById('chatbotStart')) return; // a conversation is under way
+    const line = chatbotMessages.querySelector('.chatbot-welcome p:last-child');
+    const active = document.querySelector('[data-view].active');
+    const view = active ? active.getAttribute('data-view') : '';
+    if (line) line.textContent = GREETING_BY_VIEW[view] || DEFAULT_GREETING;
+  }
+
   let toastTimer = null;
   function showToast(text) {
     if (!chatbotToast) return;
@@ -1679,8 +1713,7 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
     }
     if (!/76111\s?92227|admin@wementors\.co/.test(text)) return [];
     return [
-      { icon: 'whatsapp', label: 'WhatsApp', newTab: true,
-        href: `https://wa.me/${CONTACT.phone.slice(1)}?text=${encodeURIComponent(CONTACT.whatsappText)}` },
+      { icon: 'whatsapp', label: 'WhatsApp', newTab: true, href: whatsappHref() },
       { icon: 'phone', label: 'Call', href: `tel:${CONTACT.phone}`, copy: [CONTACT.phoneShown, 'Number'] },
       { icon: 'email', label: 'Email', href: `mailto:${CONTACT.email}`, copy: [CONTACT.email, 'Email address'] }
     ];
@@ -1789,6 +1822,7 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
     element.className = `chatbot-message chatbot-${sender}`;
     if (sender === 'user') {
       element.textContent = message;
+      lastQuestion = String(message);
     } else {
       element.innerHTML = renderAssistantMarkdown(withoutButtonLocation(message));
       addContactActions(element, message);
@@ -2118,6 +2152,7 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
     }
     isProcessing = false;
     chatHistory = [];
+    lastQuestion = '';
     forgetTranscript();
     chatbotSend.disabled = false;
     hideJumpToLatest();
@@ -2126,6 +2161,7 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
     chatbotMessages.innerHTML = '';
     addChatbotMessage(WELCOME_MESSAGE, 'assistant').classList.add('chatbot-welcome');
     chatbotMessages.appendChild(startTemplate.cloneNode(true));
+    fitGreetingToPage();
     if (chatbotScrollAnchor) {
       chatbotMessages.appendChild(chatbotScrollAnchor);
     }
@@ -2192,6 +2228,7 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
     document.body.classList.toggle('chatbot-open', open);
     fitToVisibleScreen();
     if (open) {
+      fitGreetingToPage();
       hideTeaser();
       rememberTeaser();
       requestAnimationFrame(() => {
@@ -2267,6 +2304,13 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
     submitUserMessage(message, 'text_input');
   });
   restoreTranscript();
+
+  const chatbotHuman = document.getElementById('chatbotHuman');
+  if (chatbotHuman) {
+    const refresh = () => { chatbotHuman.href = whatsappHref(); };
+    refresh();
+    ['pointerdown', 'focus', 'click'].forEach((name) => chatbotHuman.addEventListener(name, refresh));
+  }
 
   // Wake the server while the visitor is still reading the page, so their
   // first question does not wait for a cold start.

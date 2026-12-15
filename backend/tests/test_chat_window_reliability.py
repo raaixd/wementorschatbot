@@ -124,3 +124,17 @@ def test_the_chat_survives_a_reload_and_start_over_wipes_it():
     assert "addChatbotMessage(m.text, m.sender)" in restore
     assert "innerHTML" not in restore
     assert "restoreTranscript();" in SCRIPT
+
+
+def test_whatsapp_links_carry_the_visitors_question_safely():
+    href = _function("whatsappHref")
+    assert "encodeURIComponent(text)" in href
+    assert "q.slice(0, 297)" in href  # long questions are shortened
+    assert "href: whatsappHref()" in _function("contactActionsFor")
+    assert "lastQuestion = '';" in SCRIPT[SCRIPT.index("chatbotClear.addEventListener") :]
+
+
+def test_the_greeting_changes_only_before_the_conversation_starts():
+    fit = _function("fitGreetingToPage")
+    assert "if (!document.getElementById('chatbotStart')) return;" in fit
+    assert "textContent" in fit and "innerHTML" not in fit
