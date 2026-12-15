@@ -231,6 +231,9 @@ LLM_TIMEOUT_SECONDS = _get_int("LLM_TIMEOUT_SECONDS", 4)
 # If the first model has not answered after this long, ask the next model too
 # and use whichever answers first. 0 turns this off (models are tried in turn).
 LLM_HEDGE_AFTER_SECONDS = float(os.getenv("LLM_HEDGE_AFTER_SECONDS", "1.6"))
+# Hard limit for one reply's model work, the backup provider included, so a
+# visitor never waits longer than this before the stored-answer backup.
+LLM_TOTAL_BUDGET_SECONDS = float(os.getenv("LLM_TOTAL_BUDGET_SECONDS", "8"))
 LLM_MAX_TOKENS = _get_int("LLM_MAX_TOKENS", 1000)
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.3"))
 

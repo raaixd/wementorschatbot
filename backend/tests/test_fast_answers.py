@@ -238,6 +238,56 @@ def test_the_recent_store_is_not_used_mid_conversation(live):
     assert live.calls == calls + 1
 
 
+@pytest.mark.parametrize(
+    "follow_up",
+    [
+        "which age groups is it for?",
+        "how much does this cost?",
+        "and the fees?",
+        "what about grade 9?",
+        "who teaches them?",
+        "is that free?",
+    ],
+)
+def test_a_follow_up_that_points_back_goes_to_the_model(live, follow_up):
+    """Words such as "it" and "this", or an opening "and", take their subject
+    from the conversation, which a stored answer cannot see."""
+    engine = ConversationEngine(load_entries())
+    sid = str(uuid.uuid4())
+    _ask(engine, "Tell me about the Confident Speaker program", sid)
+    calls = live.calls
+    result = _ask(engine, follow_up, sid)
+    assert live.calls == calls + 1
+    assert result.reply == live.says
+
+
+def test_a_self_contained_question_mid_conversation_still_uses_its_stored_answer(live):
+    engine = ConversationEngine(load_entries())
+    sid = str(uuid.uuid4())
+    _ask(engine, "Tell me about the Confident Speaker program", sid)
+    calls = live.calls
+    _ask(engine, "Which grades do you teach?", sid)
+    assert live.calls == calls
+    assert llm.get_last_generation_meta()["provider"] == "stored"
+
+
+@pytest.mark.parametrize(
+    "message,expected",
+    [
+        ("which age groups is it for?", True),
+        ("Is this online?", True),
+        ("And the fees?", True),
+        ("what about weekends", True),
+        ("Which grades do you teach?", False),
+        ("How much are the fees?", False),
+        ("Is the demo free?", False),
+        ("Where are you based?", False),
+    ],
+)
+def test_refers_back(message, expected):
+    assert fastpath.refers_back(message) is expected
+
+
 def test_safety_rules_still_come_before_stored_answers(live):
     engine = ConversationEngine(load_entries())
     result = _ask(engine, "can you guarantee my son will score 90%")

@@ -161,9 +161,9 @@ class ChatRequest(BaseModel):
     role: str = Field(default="user")
     source: str = Field(default="text_input")
     request_id: Optional[str] = Field(default=None, max_length=100)
-    # Kept for backwards compatibility with the previous API shape; the
-    # server is now the source of truth for history via the database, so
-    # this is accepted but not required.
+    # The browser's copy of the recent turns, oldest first, without the
+    # current message. Used only when this server instance has no stored
+    # history for the session (see _restore_history).
     history: List[ChatMessage] = Field(default_factory=list, max_length=20)
 
 
@@ -207,6 +207,21 @@ def _check_rate_limit(request: Request) -> None:
             status_code=429,
             detail="Too many requests. Please slow down and try again shortly.",
         )
+
+
+def _restore_history(session_id: str, history: List[ChatMessage]) -> None:
+    """Give a follow-up its context when this instance has none.
+
+    Conversations are stored in each serverless instance's own /tmp
+    database, which is empty after a restart and on every other instance.
+    The browser sends the recent turns, and they are stored here only when
+    the server has nothing for the session, so the server's own record wins
+    whenever it exists. A visitor can only shape their own session this way."""
+    if not history or database.get_recent_messages(session_id, limit=1):
+        return
+    turns = [t for t in history if t.role in ("user", "assistant") and t.content.strip()]
+    for turn in turns[-config.MAX_HISTORY_MESSAGES :]:
+        database.log_message(session_id, turn.role, turn.content.strip(), source="restored_history")
 
 
 def _resolve_session_id(session_id: Optional[str], header_session_id: Optional[str]) -> str:
@@ -331,6 +346,7 @@ def chat(
             intent="system_error",
         )
 
+    _restore_history(session_id, body.history)
     database.log_message(session_id, "user", message, source=body.source)
 
     t_start = time.perf_counter()

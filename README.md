@@ -89,6 +89,7 @@ Settings are read from `backend/.env`. See [`.env.example`](backend/.env.example
 | `HYBRID_RETRIEVAL_ENABLED` | `false` | Adds embedding search to the routed engine |
 | `FAST_ANSWERS_ENABLED` | `true` | Use pre-written and recent answers before calling the model |
 | `LLM_HEDGE_AFTER_SECONDS` | `1.6` | Ask the next model too if the first is this slow; `0` turns it off |
+| `LLM_TOTAL_BUDGET_SECONDS` | `8` | Longest a reply may spend on models, backup provider included, before the stored-answer backup |
 | `RATE_LIMIT_MAX_REQUESTS` | `20` | Requests per client per window |
 | `ADMIN_API_KEY` | empty | Enables `/admin/analytics` |
 

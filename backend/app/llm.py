@@ -474,6 +474,9 @@ class GeminiProvider(LLMProvider):
         candidates = self._candidate_models()
         hedge_after = config.LLM_HEDGE_AFTER_SECONDS
         budget = float(config.LLM_TIMEOUT_SECONDS)
+        left = time_left()
+        if left is not None:
+            budget = min(budget, left)
         started = time.monotonic()
 
         pool = ThreadPoolExecutor(max_workers=len(candidates), thread_name_prefix="gemini")
@@ -563,12 +566,18 @@ class GroqProvider(LLMProvider):
 
         last_error = None
         for m in candidate_models:
+            left = time_left()
+            if left is not None and left < MIN_CALL_SECONDS:
+                logger.warning("Groq skipped model %s: the reply's time budget is spent", m)
+                break
+            extra = {"timeout": left} if left is not None else {}
             try:
                 response = self._client.chat.completions.create(
                     model=m,
                     max_tokens=config.LLM_MAX_TOKENS,
                     temperature=config.LLM_TEMPERATURE,
                     messages=[{"role": "system", "content": system_prompt}, *messages],
+                    **extra,
                 )
                 if not response.choices:
                     continue
@@ -614,12 +623,13 @@ class AnthropicProvider(LLMProvider):
         self._timeout = timeout_seconds
 
     def generate(self, system_prompt: str, messages: Sequence[Dict[str, str]]) -> Optional[str]:
+        left = time_left()
         response = self._client.messages.create(
             model=self._model,
             max_tokens=config.LLM_MAX_TOKENS,
             system=system_prompt,
             messages=list(messages),
-            timeout=self._timeout,
+            timeout=self._timeout if left is None else min(self._timeout, left),
         )
         parts = [b.text for b in response.content if getattr(b, "type", "") == "text"]
         return "\n".join(parts).strip() or None
@@ -647,22 +657,24 @@ _provider_load_attempted = False
 _fallback_provider: Optional[LLMProvider] = None
 _fallback_load_attempted = False
 
-_last_meta: Dict[str, Any] = {
+_NO_META: Dict[str, Any] = {
     "provider": "none",
     "fallback_used": False,
     "llm_ms": 0.0,
     "validation_result": "none",
 }
+# Per request, not per process: requests run side by side on a thread pool,
+# and a shared global let one request's log line show another's provider.
+_last_meta: ContextVar[Dict[str, Any]] = ContextVar("last_generation_meta", default=_NO_META)
 
 
 def get_last_generation_meta() -> Dict[str, Any]:
-    return dict(_last_meta)
+    return dict(_last_meta.get())
 
 
 def record_fast_answer(source: str) -> None:
     """Note that the reply came from a stored answer, not the model."""
-    global _last_meta
-    _last_meta = {"provider": source, "fallback_used": False, "llm_ms": 0.0, "validation_result": "stored"}
+    _last_meta.set({"provider": source, "fallback_used": False, "llm_ms": 0.0, "validation_result": "stored"})
 
 
 def set_provider_for_testing(provider: Optional[LLMProvider]) -> None:
@@ -743,6 +755,20 @@ def reset_provider_cache() -> None:
     GeminiProvider._model_cooldowns.clear()
 
 
+# A backup call is not started with less time than this left.
+MIN_CALL_SECONDS = 1.0
+
+_deadline: ContextVar[Optional[float]] = ContextVar("reply_deadline", default=None)
+
+
+def time_left() -> Optional[float]:
+    """Seconds left in this reply's model budget, or None outside generate_answer."""
+    deadline = _deadline.get()
+    if deadline is None:
+        return None
+    return max(0.0, deadline - time.monotonic())
+
+
 _model_off: ContextVar[bool] = ContextVar("model_off", default=False)
 
 
@@ -787,20 +813,25 @@ def generate_answer(
            |        |
            v        v
          answer   safe deterministic KB answer (None)
+
+    The whole chain shares one LLM_TOTAL_BUDGET_SECONDS deadline: the backup
+    gets only what the primary left, and is skipped when that is too little.
     """
-    global _last_meta
-    _last_meta = {
-        "provider": "none",
-        "fallback_used": False,
-        "llm_ms": 0.0,
-        "validation_result": "none",
-    }
+    _last_meta.set(dict(_NO_META))
 
     provider = get_active_provider()
     if isinstance(provider, NullProvider) or _model_off.get():
         return None
 
     messages = build_messages(user_message, scored, history)
+    token = _deadline.set(time.monotonic() + config.LLM_TOTAL_BUDGET_SECONDS)
+    try:
+        return _generate_with_fallback(provider, messages)
+    finally:
+        _deadline.reset(token)
+
+
+def _generate_with_fallback(provider: LLMProvider, messages: List[Dict[str, str]]) -> Optional[str]:
 
     # 1. Primary Provider Attempt
     t0 = time.perf_counter()
@@ -829,21 +860,25 @@ def generate_answer(
             logger.warning("Primary LLM output rejected by validation")
 
     if cleaned and not primary_failed:
-        _last_meta = {
-            "provider": provider.name,
-            "model": getattr(provider, "last_model_used", None) or getattr(provider, "_model", None),
-            "fallback_used": False,
-            "llm_ms": primary_ms,
-            "validation_result": "passed",
-        }
+        _last_meta.set(
+            {
+                "provider": provider.name,
+                "model": getattr(provider, "last_model_used", None) or getattr(provider, "_model", None),
+                "fallback_used": False,
+                "llm_ms": primary_ms,
+                "validation_result": "passed",
+            }
+        )
         return cleaned
 
     # 2. Bounded Secondary Fallback Attempt (Groq)
     fallback = get_fallback_provider()
+    left = time_left()
     if (
         not isinstance(fallback, NullProvider)
         and fallback.name != provider.name
         and provider.name in ("gemini", "groq", "anthropic")
+        and (left is None or left >= MIN_CALL_SECONDS)
     ):
         logger.info(
             "Primary LLM (%s) unavailable/failed. Initiating bounded fallback to %s",
@@ -873,23 +908,27 @@ def generate_answer(
             fb_cleaned = sanitize_llm_output(fb_raw)
             if fb_cleaned is not None:
                 logger.info("Bounded fallback to %s succeeded in %.1fms", fallback.name, fb_ms)
-                _last_meta = {
-                    "provider": fallback.name,
-                    "model": getattr(fallback, "last_model_used", None) or getattr(fallback, "_model", None),
-                    "fallback_used": True,
-                    "llm_ms": total_llm_ms,
-                    "validation_result": "passed",
-                }
+                _last_meta.set(
+                    {
+                        "provider": fallback.name,
+                        "model": getattr(fallback, "last_model_used", None) or getattr(fallback, "_model", None),
+                        "fallback_used": True,
+                        "llm_ms": total_llm_ms,
+                        "validation_result": "passed",
+                    }
+                )
                 return fb_cleaned
             else:
                 logger.warning("Fallback LLM output rejected by validation")
 
     # 3. Safe Deterministic Fallback
-    _last_meta = {
-        "provider": provider.name,
-        "fallback_used": not isinstance(fallback, NullProvider),
-        "llm_ms": primary_ms,
-        "validation_result": "rejected" if raw else "failed",
-    }
+    _last_meta.set(
+        {
+            "provider": provider.name,
+            "fallback_used": not isinstance(fallback, NullProvider),
+            "llm_ms": primary_ms,
+            "validation_result": "rejected" if raw else "failed",
+        }
+    )
     logger.warning("All active LLM providers failed or declined; falling back to knowledge-base answer")
     return None
