@@ -400,6 +400,7 @@
 .chatbot-assistant{padding:11px 14px 12px;background:var(--chat-surface);border:1px solid var(--chat-surface-line);border-radius:5px 16px 16px 16px;animation:chatbot-fade .22s ease-out both}
 .chatbot-assistant::before,.chatbot-typing::before{content:"";position:absolute;left:-38px;top:0;width:28px;height:28px;border-radius:999px;background:#fff url("wm_brand_logo.png") center/22px no-repeat;box-shadow:0 0 0 1px var(--chat-hairline)}
 /* The greeting: a display-type welcome, no surface, no logo */
+.chatbot-message.chatbot-restored{animation:none}
 .chatbot-assistant.chatbot-welcome{margin:2px 0 0;padding:0;background:none;border:0;border-radius:0}
 .chatbot-assistant.chatbot-welcome::before{display:none}
 .chatbot-assistant.chatbot-welcome p:first-child{font:500 1.28rem/1.25 var(--font-display);letter-spacing:-.015em;color:var(--chat-heading);margin-bottom:4px}
@@ -1898,6 +1899,40 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
     if (chatHistory.length > HISTORY_LIMIT) chatHistory = chatHistory.slice(-HISTORY_LIMIT);
   }
 
+  // The conversation so far, kept for this browser tab only, so reloading the
+  // page or moving to another page of the site does not wipe the chat.
+  const TRANSCRIPT_KEY = 'wementorsChatTranscript';
+  const TRANSCRIPT_LIMIT = 40;
+  let transcript = [];
+
+  function saveTurn(question, reply) {
+    transcript.push({ sender: 'user', text: String(question) }, { sender: 'assistant', text: String(reply) });
+    if (transcript.length > TRANSCRIPT_LIMIT) transcript = transcript.slice(-TRANSCRIPT_LIMIT);
+    chatStore.set(TRANSCRIPT_KEY, JSON.stringify({ v: 1, messages: transcript, history: chatHistory }));
+  }
+
+  function forgetTranscript() {
+    transcript = [];
+    chatStore.set(TRANSCRIPT_KEY, '');
+  }
+
+  function restoreTranscript() {
+    let saved = null;
+    try { saved = JSON.parse(chatStore.get(TRANSCRIPT_KEY) || 'null'); } catch (e) { saved = null; }
+    if (!saved || saved.v !== 1 || !Array.isArray(saved.messages)) return;
+    const messages = saved.messages.filter((m) => m && (m.sender === 'user' || m.sender === 'assistant') && typeof m.text === 'string' && m.text);
+    if (!messages.length) return;
+    const startCards = document.getElementById('chatbotStart');
+    if (startCards) startCards.remove();
+    messages.forEach((m) => addChatbotMessage(m.text, m.sender).classList.add('chatbot-restored'));
+    transcript = messages.slice(-TRANSCRIPT_LIMIT);
+    if (Array.isArray(saved.history)) {
+      chatHistory = saved.history
+        .filter((t) => t && (t.role === 'user' || t.role === 'assistant') && typeof t.content === 'string')
+        .slice(-HISTORY_LIMIT);
+    }
+  }
+
   const REQUEST_TIMEOUT_MS = 15000;
 
   function newRequestId() {
@@ -2022,6 +2057,7 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
       addChatbotMessage(responseData.reply, 'assistant');
       rememberTurn('user', text);
       rememberTurn('assistant', responseData.reply);
+      saveTurn(text, responseData.reply);
 
       displaySuggestions(responseData.suggestions);
 
@@ -2082,6 +2118,7 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
     }
     isProcessing = false;
     chatHistory = [];
+    forgetTranscript();
     chatbotSend.disabled = false;
     hideJumpToLatest();
 
@@ -2229,6 +2266,8 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
     if (chatbotSuggestions) chatbotSuggestions.style.display = 'none';
     submitUserMessage(message, 'text_input');
   });
+  restoreTranscript();
+
   // Wake the server while the visitor is still reading the page, so their
   // first question does not wait for a cold start.
   (function warmUp() {

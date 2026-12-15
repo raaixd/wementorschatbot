@@ -183,7 +183,7 @@ check("a normal grounded answer passes validation", llm.generate_answer("grades?
 
 use(Returns("word " * 600))
 capped = llm.generate_answer("hi", scored)
-check("over-long output is capped, not dropped", capped is not None and len(capped) <= 1210, len(capped or ""))
+check("over-long output is capped, not dropped", capped is not None and len(capped) <= 2001, len(capped or ""))
 
 use(llm.NullProvider())
 check("NullProvider always declines so the KB template answer is used", llm.generate_answer("hi", scored) is None)

@@ -228,3 +228,32 @@ def test_a_failed_preconnect_is_ignored():
     client = type("Client", (), {"models": Broken(), "chat": None})()
     provider = llm.GeminiProvider("key", "gemini-3.5-flash-lite", 4, client_factory=lambda **kw: client)
     provider.preconnect()  # must not raise
+
+
+# ---- long replies --------------------------------------------------------------------------
+
+
+def test_a_long_reply_ends_at_a_whole_line_not_mid_sentence():
+    items = "\n".join(f"- **Item {i}**: a full description of this part of the program." for i in range(60))
+    text = "Here is everything:\n\n" + items
+    out = llm.trim_reply(text, limit=600)
+    assert len(out) <= 600
+    assert out.endswith("program.")
+    assert "..." not in out and "…" not in out
+
+
+def test_a_dangling_heading_is_dropped_when_its_items_are_cut():
+    text = "Intro sentence here.\n\n" + "A" * 300 + "\n\n**Key features:**\n" + "- " + "B" * 400
+    out = llm.trim_reply(text, limit=400)
+    assert not out.rstrip().endswith("**Key features:**")
+    assert out.endswith("A")
+
+
+def test_one_long_paragraph_is_cut_at_a_sentence():
+    text = " ".join(f"Sentence number {i} says something useful." for i in range(80))
+    out = llm.trim_reply(text, limit=500)
+    assert out.endswith("useful.")
+
+
+def test_short_replies_are_untouched():
+    assert llm.trim_reply("Short answer.", limit=500) == "Short answer."

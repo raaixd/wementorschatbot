@@ -268,7 +268,7 @@ long_text = "word " * 500
 sanitized_long = sanitize_llm_output(long_text)
 check(
     "sanitize caps excessively long output",
-    sanitized_long is not None and len(sanitized_long) <= 1210,
+    sanitized_long is not None and len(sanitized_long) <= 2001,
     len(sanitized_long or ""),
 )
 
