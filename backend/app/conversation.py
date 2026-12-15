@@ -1507,6 +1507,8 @@ class ConversationEngine:
         """A stored answer for `message`, or None when the model must answer."""
         if not config.FAST_ANSWERS_ENABLED:
             return None
+        if history and fastpath.refers_back(message):
+            return None  # the subject is in the conversation; only the model sees it
         if not self._fast_bank_loaded:
             self._fast_bank = fastpath.load_bank(self.entries)
             self._fast_bank_loaded = True

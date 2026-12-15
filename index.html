@@ -345,7 +345,7 @@
 <style id="chatbot-styles">
 /* Chat window: "Clean Minimal" */
 :root{
-  --chat-ink:#1d1b26; --chat-muted:#6f6a7c; --chat-line:#ececf0; --chat-field:#d9d8df;
+  --chat-ink:#1d1b26; --chat-muted:#6f6a7c; --chat-line:#ececf0; --chat-field:#928da0;
   --chat-purple:#4a2a8c; --chat-purple-deep:#26134a; --chat-tint:#f5f0fb; --chat-mine:#f1eef7; --chat-gold:#a97f14;
   --chat-origin:calc(100% - 29px) calc(100% + 41px);
 }
@@ -366,6 +366,7 @@
 /* The window grows out of the round button. visibility keeps a closed chat out of the tab order. */
 #chatbotPanel{position:fixed;right:22px;bottom:92px;width:min(400px,calc(100vw - 24px));height:min(620px,calc(100vh - 120px));z-index:1000;background:#fff;color:var(--chat-ink);border-radius:16px;box-shadow:0 20px 60px -24px rgba(20,18,30,.45),0 0 0 1px #e6e6ea;display:flex;flex-direction:column;overflow:hidden;font-family:var(--font-body);transform-origin:var(--chat-origin);opacity:0;transform:scale(.25);visibility:hidden;pointer-events:none;transition:opacity .18s ease,transform .22s ease,visibility 0s linear .22s}
 #chatbotPanel.open{opacity:1;transform:scale(1);visibility:visible;pointer-events:auto;transition:opacity .2s ease,transform .42s cubic-bezier(.2,1.15,.35,1),visibility 0s}
+#chatbotPanel:focus{outline:none}
 
 #chatbotHeader{position:relative;padding:13px 14px;border-bottom:1px solid var(--chat-line);display:flex;align-items:center;gap:11px;flex-shrink:0;background:#fff}
 #chatbotHeader::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--chat-purple),transparent);background-size:200% 100%;opacity:0;transition:opacity .2s}
@@ -406,16 +407,22 @@
 .chatbot-assistant em{font-style:italic;color:var(--chat-muted)}
 .chatbot-assistant code{font-family:monospace;font-size:.86em;background:#f2f2f5;padding:2px 5px;border-radius:4px}
 .chatbot-assistant a{color:var(--chat-purple);text-decoration:underline;text-underline-offset:2px}
-.chatbot-assistant .chatbot-msg-h{margin:8px 0 6px;font-size:.95rem;font-weight:600;color:var(--chat-purple-deep)}
+.chatbot-assistant .chatbot-msg-h{margin:8px 0 6px;font-family:var(--font-body);font-size:.95rem;font-weight:600;color:var(--chat-purple-deep)}
 .chatbot-error{color:#9f1d1d}
+.chatbot-assistant button.chatbot-retry{display:inline-flex;align-items:center;gap:6px;min-height:38px;margin-top:8px;padding:8px 14px;border:1px solid #d3c4ec;border-radius:999px;background:var(--chat-tint);color:var(--chat-purple);font:600 .78rem var(--font-body);cursor:pointer;transition:background .18s,color .18s}
+.chatbot-assistant button.chatbot-retry:hover{background:var(--chat-purple);color:#fff}
+.chatbot-assistant button.chatbot-retry:focus-visible{outline:2px solid var(--chat-purple);outline-offset:2px}
+.chatbot-retry svg{width:14px;height:14px}
 
 /* Tap to message, call or email */
 .chatbot-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
 .chatbot-assistant a.chatbot-action{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:8px 13px;border:1px solid #d3c4ec;border-radius:999px;background:var(--chat-tint);color:var(--chat-purple);font-size:.78rem;font-weight:600;text-decoration:none;transition:background .18s,color .18s}
 .chatbot-assistant a.chatbot-action:hover{background:var(--chat-purple);color:#fff}
 .chatbot-action svg{width:14px;height:14px}
-/* Keep the chat button off the demo form */
-body:has(#modalOverlay.open) #chatbotToggle,body:has(#modalOverlay.open) .chatbot-teaser{display:none}
+/* Keep the chat off the demo form; an open chat comes back when the form closes */
+body:has(#modalOverlay.open) #chatbotToggle,body:has(#modalOverlay.open) .chatbot-teaser,body:has(#modalOverlay.open) #chatbotPanel{display:none}
+/* The site's back-to-top button sits where the chat button is, so it moves above it */
+.top-btn{bottom:92px;right:27px}
 .chatbot-assistant button.chatbot-action-demo{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:8px 14px;border:1px solid var(--chat-purple);border-radius:999px;background:var(--chat-purple);color:#fff;font:600 .78rem var(--font-body);cursor:pointer;transition:background .18s}
 .chatbot-assistant button.chatbot-action-demo:hover{background:var(--chat-purple-deep)}
 .chatbot-assistant button.chatbot-action-demo:focus-visible{outline:2px solid var(--chat-purple);outline-offset:2px}
@@ -455,7 +462,7 @@ body:has(#modalOverlay.open) #chatbotToggle,body:has(#modalOverlay.open) .chatbo
 #chatbotForm{display:flex;gap:9px;padding:10px 12px;padding-bottom:max(12px,env(safe-area-inset-bottom));background:#fff;flex-shrink:0}
 #chatbotInputLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #chatbotInput{min-width:0;flex:1;height:44px;padding:0 14px;border:1px solid var(--chat-field);border-radius:12px;font-family:inherit;font-size:.9rem;color:var(--chat-ink);background:#fff}
-#chatbotInput::placeholder{color:#8a8696}
+#chatbotInput::placeholder{color:#757083}
 #chatbotInput:focus-visible{outline:none;border-color:var(--chat-purple);box-shadow:0 0 0 3px rgba(74,42,140,.14)}
 #chatbotInput:disabled{background:#f7f7f9}
 #chatbotSend{flex-shrink:0;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:12px;background:var(--chat-purple);color:#fff;cursor:pointer;overflow:hidden;transition:transform .15s ease,opacity .15s ease}
@@ -485,6 +492,8 @@ body:has(#modalOverlay.open) #chatbotToggle,body:has(#modalOverlay.open) .chatbo
   .chatbot-message{font-size:.94rem}
   .chatbot-assistant a.chatbot-action,.chatbot-assistant button.chatbot-action-demo{min-height:44px}
   .chatbot-teaser{right:16px;bottom:86px;max-width:min(250px,calc(100vw - 32px));border-radius:16px 16px 4px 16px}
+  .top-btn{bottom:86px;right:21px}
+  body:has(.top-btn.show) .chatbot-teaser{bottom:146px}
 }
 
 /* Landscape phones: fit all four welcome cards */
@@ -503,7 +512,7 @@ body:has(#modalOverlay.open) #chatbotToggle,body:has(#modalOverlay.open) .chatbo
 }
 
 @media (prefers-reduced-motion:reduce){
-  #chatbotPanel,#chatbotPanel *,#chatbotToggle,.chatbot-teaser{animation:none!important;transition:none!important}
+  #chatbotPanel,#chatbotPanel *,#chatbotPanel *::before,#chatbotPanel *::after,#chatbotToggle,.chatbot-teaser{animation:none!important;transition:none!important}
   #chatbotPanel,#chatbotPanel.open{transform:none!important}
 }
 </style>
@@ -1001,7 +1010,7 @@ body:has(#modalOverlay.open) #chatbotToggle,body:has(#modalOverlay.open) .chatbo
   <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
   <span class="chatbot-badge" aria-hidden="true"></span>
 </button>
-<div id="chatbotPanel" role="dialog" aria-modal="false" aria-label="WeMentors Assistant chat">
+<div id="chatbotPanel" role="dialog" aria-modal="false" aria-label="WeMentors Assistant chat" tabindex="-1">
   <div id="chatbotHeader">
     <svg id="chatbotHeaderAvatar" viewBox="0 0 48 48" aria-hidden="true">
       <circle cx="24" cy="24" r="23" fill="#ffffff"/>
@@ -1477,25 +1486,39 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
       .replace(/'/g, '&#39;');
   }
 
+  function emphasis(s) {
+    return s
+      .replace(/\*\*\*([^*]+?)\*\*\*/g, '<strong><em>$1</em></strong>')
+      .replace(/___([^_]+?)___/g, '<strong><em>$1</em></strong>')
+      .replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/__([^_]+?)__/g, '<strong>$1</strong>')
+      .replace(/(^|[^\w*])\*([^\s*](?:[^*]*?[^\s*])?)\*(?=[^\w*]|$)/g, '$1<em>$2</em>')
+      .replace(/(^|[^\w_])_([^\s_](?:[^_]*?[^\s_])?)_(?=[^\w_]|$)/g, '$1<em>$2</em>');
+  }
+
+  // Code and links are set aside behind markers that markdown cannot touch,
+  // so emphasis rules never reach inside a code span or a link address.
+  // Input is already HTML-escaped, so it holds no raw quotes or angle brackets.
   function parseInlineMarkdown(text) {
     if (!text) return '';
-    let s = text;
-    const codeSnippets = [];
-    s = s.replace(/`([^`]+)`/g, function(_, code) {
-      const idx = codeSnippets.length;
-      codeSnippets.push(`<code>${code}</code>`);
-      return `___CODE_${idx}___`;
+    const kept = [];
+    const keep = (html) => `\u0000${kept.push(html) - 1}\u0000`;
+    let s = text.replace(/\u0000/g, '');
+    s = s.replace(/`([^`]+)`/g, (_, code) => keep(`<code>${code}</code>`));
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)"'<>]+|mailto:[^\s)"'<>]+)\)/g,
+      (_, label, href) => keep(`<a href="${href}" target="_blank" rel="noopener noreferrer">${emphasis(label)}</a>`));
+    s = s.replace(/\bhttps?:\/\/[^\s<>"'\u0000]+/g, (match) => {
+      // An escaped quote or bracket ends the address; what follows is text.
+      const cut = match.search(/&(?:#39|quot|lt|gt);/);
+      const url = cut === -1 ? match : match.slice(0, cut);
+      const rest = cut === -1 ? '' : match.slice(cut);
+      const end = url.match(/[.,;:!?)]+$/);
+      const tail = end ? end[0] : '';
+      const href = tail ? url.slice(0, -tail.length) : url;
+      return keep(`<a href="${href}" target="_blank" rel="noopener noreferrer">${href}</a>`) + tail + rest;
     });
-
-    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s\)"'<>]+|mailto:[^\s\)"'<>]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-    s = s.replace(/\*\*\*([^*]+?)\*\*\*/g, '<strong><em>$1</em></strong>');
-    s = s.replace(/___([^_]+?)___/g, '<strong><em>$1</em></strong>');
-    s = s.replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>');
-    s = s.replace(/__([^_]+?)__/g, '<strong>$1</strong>');
-    s = s.replace(/(^|[^\w*])\*([^\s*](?:[^*]*?[^\s*])?)\*(?=[^\w*]|$)/g, '$1<em>$2</em>');
-    s = s.replace(/(^|[^\w_])_([^\s_](?:[^_]*?[^\s_])?)_(?=[^\w_]|$)/g, '$1<em>$2</em>');
-    s = s.replace(/___CODE_(\d+)___/g, function(_, idx) { return codeSnippets[Number(idx)] || ''; });
-    return s;
+    s = emphasis(s);
+    return s.replace(/\u0000(\d+)\u0000/g, (_, i) => kept[Number(i)] || '');
   }
 
   function renderAssistantMarkdown(rawText) {
@@ -1572,6 +1595,8 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
   // Same query as the full-screen rules in the stylesheet.
   const phoneLayout = window.matchMedia('(max-width:640px), (max-height:500px) and (pointer:coarse)');
   const hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const scrollBehavior = (wanted) => (reducedMotion.matches ? 'auto' : wanted);
 
   // On touch screens, focusing the box opens the keyboard over the answer.
   function focusInputIfDesktop() {
@@ -1697,7 +1722,8 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
   }
 
   function scrollToLatest(options = {}) {
-    const { behavior = 'smooth', force = false } = options;
+    const { force = false } = options;
+    const behavior = scrollBehavior(options.behavior || 'smooth');
     if (!chatbotMessages) return;
 
     if (!force && !isNearBottom()) {
@@ -1724,7 +1750,7 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
 
   function scrollToMessage(element, options = {}) {
     if (!element || !chatbotMessages) return;
-    const { behavior = 'smooth' } = options;
+    const behavior = scrollBehavior(options.behavior || 'smooth');
     hideJumpToLatest();
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
@@ -1759,12 +1785,17 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
     return element;
   }
 
+  const SLOW_REPLY_MS = 4000;
+
+  // The message log is already a live region, so the hidden text is read once.
   function showTyping() {
     const wrapper = document.createElement('div');
     wrapper.className = 'chatbot-typing';
-    wrapper.setAttribute('role', 'status');
-    wrapper.setAttribute('aria-label', 'WeMentors Assistant is responding');
-    wrapper.innerHTML = '<div class="chatbot-typing-track" aria-hidden="true"><span></span><span></span><span></span></div><span aria-hidden="true">Checking…</span><span class="chatbot-sr-only">WeMentors Assistant is responding</span>';
+    wrapper.innerHTML = '<div class="chatbot-typing-track" aria-hidden="true"><span></span><span></span><span></span></div><span class="chatbot-typing-label" aria-hidden="true">Checking…</span><span class="chatbot-sr-only">WeMentors Assistant is responding</span>';
+    wrapper._slowTimer = setTimeout(() => {
+      const label = wrapper.querySelector('.chatbot-typing-label');
+      if (label) label.textContent = 'Still working on it…';
+    }, SLOW_REPLY_MS);
     chatbotPanel.classList.add('busy');
     if (chatbotScrollAnchor && chatbotScrollAnchor.parentNode === chatbotMessages) {
       chatbotMessages.insertBefore(wrapper, chatbotScrollAnchor);
@@ -1776,6 +1807,7 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
 
   function removeTypingSmoothly(typingEl) {
     chatbotPanel.classList.remove('busy');
+    if (typingEl) clearTimeout(typingEl._slowTimer);
     return new Promise((resolve) => {
       if (!typingEl || !typingEl.parentNode) {
         resolve();
@@ -1833,10 +1865,31 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
   let activeAbortController = null;
   let currentTypingEl = null;
 
+  // Recent turns, sent with each message. Each server instance keeps its own
+  // short-lived copy of the conversation; after a restart this is what lets
+  // "and for grade 9?" still make sense.
+  const HISTORY_LIMIT = 12;
+  let chatHistory = [];
+
+  function rememberTurn(role, content) {
+    chatHistory.push({ role, content: String(content).slice(0, 2000) });
+    if (chatHistory.length > HISTORY_LIMIT) chatHistory = chatHistory.slice(-HISTORY_LIMIT);
+  }
+
+  const REQUEST_TIMEOUT_MS = 15000;
+
+  function newRequestId() {
+    return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `req-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  }
+
   async function sendToBackend(message, source = 'text_input', requestId = null) {
+    if (navigator.onLine === false) throw new Error('offline');
     const controller = new AbortController();
     activeAbortController = controller;
-    const timeout = setTimeout(() => controller.abort(), 15000);
+    const timeout = setTimeout(() => {
+      controller.timedOut = true;
+      controller.abort();
+    }, REQUEST_TIMEOUT_MS);
     try {
       const response = await fetch(`${API_BASE}/chat`, {
         method: 'POST',
@@ -1846,7 +1899,8 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
           session_id: sessionId,
           role: 'user',
           source: source,
-          request_id: requestId || ((window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `req-${Date.now()}-${Math.random().toString(16).slice(2)}`)
+          request_id: requestId || newRequestId(),
+          history: chatHistory
         }),
         signal: controller.signal,
       });
@@ -1865,6 +1919,9 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
         reply: data.reply || "I couldn't find an answer to that.",
         suggestions: Array.isArray(data.suggestions) ? data.suggestions : []
       };
+    } catch (error) {
+      if (controller.timedOut) throw new Error('timeout');
+      throw error;
     } finally {
       clearTimeout(timeout);
       if (activeAbortController === controller) {
@@ -1877,24 +1934,52 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
   let lastSubmittedMessage = null;
   let lastSubmittedTime = 0;
 
-  async function handleUserMessage(message, source = 'text_input') {
+  const ERROR_TEXT = {
+    offline: "You seem to be offline. Check your connection, then try again.",
+    timeout: "That took longer than it should. Please try again.",
+    rate_limited: "I'm getting a lot of questions right now. Please wait a moment and try again.",
+    other: "I'm having trouble connecting right now. Please try again in a moment."
+  };
+
+  function addErrorMessage(kind, retry) {
+    const el = addChatbotMessage(ERROR_TEXT[kind] || ERROR_TEXT.other, 'assistant');
+    el.classList.add('chatbot-error');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'chatbot-retry';
+    button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
+    button.appendChild(document.createTextNode('Try again'));
+    button.addEventListener('click', () => {
+      if (isProcessing) return;
+      el.remove();
+      retry();
+    });
+    el.appendChild(button);
+    return el;
+  }
+
+  // retryOf: the request id of a message already shown, being sent again.
+  // Reusing the id lets the server return its reply if it finished after we gave up.
+  async function handleUserMessage(message, source = 'text_input', retryOf = null) {
     if (isProcessing) return;
     const text = (message || '').trim();
     if (!text) return;
 
     const now = Date.now();
-    if (lastSubmittedMessage === text && (now - lastSubmittedTime) < 500) {
+    if (!retryOf && lastSubmittedMessage === text && (now - lastSubmittedTime) < 500) {
       return;
     }
     lastSubmittedMessage = text;
     lastSubmittedTime = now;
 
-    const reqId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `req-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    const reqId = retryOf || newRequestId();
 
     isProcessing = true;
-    addChatbotMessage(text, 'user');
-    chatbotInput.value = '';
-    chatbotInput.disabled = true;
+    if (!retryOf) {
+      addChatbotMessage(text, 'user');
+      chatbotInput.value = '';
+    }
+    // The box stays usable so phones keep their keyboard; only sending waits.
     chatbotSend.disabled = true;
 
     // Immediately follow user's message
@@ -1912,6 +1997,8 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
       await removeTypingSmoothly(typing);
       currentTypingEl = null;
       addChatbotMessage(responseData.reply, 'assistant');
+      rememberTurn('user', text);
+      rememberTurn('assistant', responseData.reply);
 
       displaySuggestions(responseData.suggestions);
 
@@ -1931,14 +2018,12 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
       const userWasNear = isNearBottom(140);
       await removeTypingSmoothly(typing);
       currentTypingEl = null;
+      // Start over cancelled this request and already reset the chat.
       if (error && error.name === 'AbortError') {
         return;
       }
-      const errorText = error && error.message === 'rate_limited'
-        ? "I'm getting a lot of questions right now — please wait a moment and try again."
-        : "I'm having trouble connecting right now. Please try again in a moment.";
-      const el = addChatbotMessage(errorText, 'assistant');
-      el.classList.add('chatbot-error');
+      const kind = error && ERROR_TEXT[error.message] ? error.message : 'other';
+      addErrorMessage(kind, () => handleUserMessage(text, source, reqId));
 
       if (userWasNear) {
         scrollToLatest({ behavior: 'smooth', force: true });
@@ -1948,7 +2033,6 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
     } finally {
       isProcessing = false;
       currentTypingEl = null;
-      chatbotInput.disabled = false;
       chatbotSend.disabled = false;
       if (chatbotPanel.classList.contains('open')) focusInputIfDesktop();
     }
@@ -1974,7 +2058,7 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
       currentTypingEl = null;
     }
     isProcessing = false;
-    chatbotInput.disabled = false;
+    chatHistory = [];
     chatbotSend.disabled = false;
     hideJumpToLatest();
 
@@ -2042,13 +2126,20 @@ document.querySelectorAll('[data-counter]').forEach(el=>counterIO.observe(el));
   function setPanelOpen(open) {
     chatbotPanel.classList.toggle('open', open);
     chatbotToggle.setAttribute('aria-expanded', String(open));
+    chatbotToggle.setAttribute('aria-label', open ? 'Close WeMentors Assistant chat' : 'Open WeMentors Assistant chat');
+    // On phones the chat covers the whole page, so it is a modal dialog there.
+    chatbotPanel.setAttribute('aria-modal', String(open && phoneLayout.matches));
     document.body.classList.toggle('chatbot-open', open);
     fitToVisibleScreen();
     if (open) {
       hideTeaser();
       rememberTeaser();
       requestAnimationFrame(() => {
-        focusInputIfDesktop();
+        // Without a mouse, focusing the box would open the keyboard over the
+        // greeting, so focus goes to the chat window itself; screen readers
+        // then announce it, and the hidden chat button no longer holds focus.
+        if (hasMouse.matches) chatbotInput.focus();
+        else chatbotPanel.focus({ preventScroll: true });
         // Leave the welcome screen at the top so the greeting is read first.
         if (!document.getElementById('chatbotStart')) {
           scrollToLatest({ behavior: 'auto', force: true });

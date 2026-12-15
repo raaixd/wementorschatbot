@@ -182,6 +182,30 @@ if (!listOut.includes("<ul>") || !listOut.includes("<li>Machine Learning</li>"))
     process.exit(4);
 }}
 
+const twoCodes = renderAssistantMarkdown("Use `alpha` and `beta` together.");
+if ((twoCodes.match(/<code>/g) || []).length !== 2 || twoCodes.includes("CODE") || twoCodes.includes("<em>")) {{
+    console.error("FAIL: two code spans on one line: " + twoCodes);
+    process.exit(5);
+}}
+
+const underscoreLink = renderAssistantMarkdown("Read [the guide](https://example.com/a_x_/b_y_/) now.");
+if (!underscoreLink.includes('href="https://example.com/a_x_/b_y_/"')) {{
+    console.error("FAIL: emphasis changed a link address: " + underscoreLink);
+    process.exit(6);
+}}
+
+const bareLink = renderAssistantMarkdown("Visit https://wementors.co/courses. Thanks!");
+if (!bareLink.includes('href="https://wementors.co/courses"') || !bareLink.includes("</a>. Thanks!")) {{
+    console.error("FAIL: plain address not linked, or full stop included: " + bareLink);
+    process.exit(7);
+}}
+
+const quoted = renderAssistantMarkdown("see https://wementors.co's page and [x](javascript:alert(1))");
+if (!quoted.includes('href="https://wementors.co"') || quoted.includes('href="javascript')) {{
+    console.error("FAIL: quote ended address, or unsafe link allowed: " + quoted);
+    process.exit(8);
+}}
+
 console.log("MARKDOWN_ACCEPTANCE_PASS");
 """
         tmp_md_path = pathlib.Path(tempfile.gettempdir()) / "_wementors_md_test.js"
@@ -203,9 +227,11 @@ else:
     warn("Markdown acceptance tests", "Node.js not available; skipped live JS evaluation")
 
 # --- duplicate-submission guard present -----------------------------------
+# The text box stays usable (disabling it closed the phone keyboard after
+# every message); sending is what waits.
 check(
-    "send button/input are disabled while a request is pending (prevents duplicate submits)",
-    "chatbotInput.disabled = true" in combined_js and "chatbotSend.disabled = true" in combined_js,
+    "send button is disabled while a request is pending (prevents duplicate submits)",
+    "chatbotSend.disabled = true" in combined_js and "if (isProcessing) return;" in combined_js,
 )
 
 # --- no secrets committed anywhere in the project -------------------------

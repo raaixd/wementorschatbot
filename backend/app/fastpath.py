@@ -16,6 +16,10 @@ self-contained match, never to guess.
              conversation has started, so a follow-up such as "who teaches it?"
              is never answered from another visitor's context.
 
+Once a conversation has started, a message that points back to it ("which
+ages is it for?", "and the fees?") skips both stores: its subject is in the
+conversation, not in the words (see `refers_back`).
+
 Anything that does not match clearly goes to the model, exactly as before.
 """
 
@@ -235,6 +239,20 @@ def normalize(text: str) -> List[str]:
             continue
         out.append(_stem(raw))
     return out
+
+
+# Words that point back to something said earlier. They are filler in a first
+# message, but in a follow-up they carry the subject ("which ages is it for?").
+_REFERS_BACK = frozenset(
+    "it its itself this that these those they them their theirs he she him her his hers same one ones".split()
+)
+_FOLLOW_UP_OPENING = re.compile(r"^\s*(?:and|also|so|then|but|what about|how about)\b", re.IGNORECASE)
+
+
+def refers_back(text: str) -> bool:
+    """True when `text` leans on an earlier message for its meaning."""
+    words = _WORD_RE.findall(text.lower().replace("’", "'").replace("'", ""))
+    return bool(_FOLLOW_UP_OPENING.match(text)) or any(w in _REFERS_BACK for w in words)
 
 
 def cache_key(text: str) -> str:
