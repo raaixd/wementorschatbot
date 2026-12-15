@@ -1,6 +1,6 @@
 """Add the chat assistant to the real WeMentors website file.
 
-    python scripts/embed_chatbot.py ~/Downloads/wementors.html ~/Downloads/WM/wementors-with-chatbot.html
+    python scripts/embed_chatbot.py path/to/wementors.html path/to/wementors-with-chatbot.html
 
 Only adds: a style block before </head>, the chat markup, and one script before
 </body>. Not one existing line of the website is edited (the script checks this
