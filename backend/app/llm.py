@@ -46,7 +46,7 @@ logger = logging.getLogger("wementors.llm")
 # --- output validation -------------------------------------------------------
 _HTML_TAG_RE = re.compile(r"</?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^>]*)?/?>")
 _CONTROL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
-_MAX_OUTPUT_CHARS = 1200
+_MAX_OUTPUT_CHARS = 2000
 
 # A model must never claim to have performed a real-world action that this
 # codebase did not actually perform. Output matching this is discarded and
@@ -187,9 +187,37 @@ def sanitize_llm_output(text: str) -> Optional[str]:
         logger.warning("Discarding LLM output with an unpublished price or contact detail")
         return None
     cleaned = remove_outcome_promises(cleaned)
-    if len(cleaned) > _MAX_OUTPUT_CHARS:
-        cleaned = cleaned[:_MAX_OUTPUT_CHARS].rsplit(" ", 1)[0] + "..."
-    return cleaned
+    return trim_reply(cleaned)
+
+
+_SENTENCE_END_RE = re.compile(r"[.!?](?=\s)")
+
+
+def trim_reply(text: str, limit: int = _MAX_OUTPUT_CHARS) -> str:
+    """Shorten an over-long reply at a natural break.
+
+    The old cut stopped mid-sentence ("... and live..."). This keeps whole
+    lines (a list item or paragraph) when that keeps most of the reply,
+    else whole sentences, and drops a heading or "Features:" line left
+    with nothing under it."""
+    if len(text) <= limit:
+        return text
+    head = text[:limit]
+    cut = head.rfind("\n")
+    if cut < limit * 0.6:
+        ends = [m.end() for m in _SENTENCE_END_RE.finditer(head + " ")]
+        cut = ends[-1] if ends and ends[-1] >= limit * 0.4 else -1
+    if cut <= 0:
+        return head.rsplit(" ", 1)[0].rstrip(" ,;:-") + "…"
+    lines = head[:cut].rstrip().split("\n")
+
+    def dangling(line: str) -> bool:
+        bare = line.strip().strip("*_ ")
+        return not bare or bare.endswith(":") or line.lstrip().startswith("#")
+
+    while lines and dangling(lines[-1]):
+        lines.pop()
+    return "\n".join(lines).rstrip()
 
 
 # --- context construction ----------------------------------------------------

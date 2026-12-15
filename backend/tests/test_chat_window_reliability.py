@@ -110,3 +110,17 @@ def test_a_reply_replaces_the_typing_note_without_waiting():
     success = handle[: handle.index("} catch (error)")]
     assert "removeTypingNow(typing);" in success
     assert "await removeTypingSmoothly" not in success
+
+
+def test_the_chat_survives_a_reload_and_start_over_wipes_it():
+    handle = _function("handleUserMessage")
+    success = handle[: handle.index("} catch (error)")]
+    assert "saveTurn(text, responseData.reply);" in success
+    # Only answered turns are kept; error notes are not saved.
+    assert "saveTurn" not in handle[handle.index("} catch (error)") :]
+    assert "forgetTranscript();" in SCRIPT[SCRIPT.index("chatbotClear.addEventListener") :]
+    restore = _function("restoreTranscript")
+    # Saved text goes back through the same escaping renderer as live replies.
+    assert "addChatbotMessage(m.text, m.sender)" in restore
+    assert "innerHTML" not in restore
+    assert "restoreTranscript();" in SCRIPT
